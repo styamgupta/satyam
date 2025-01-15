@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const InOutSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true, // Fixed spelling of "required"
+    default:"satyam"
   },
   time: {
     type: Date,

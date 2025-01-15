@@ -1,6 +1,6 @@
 'use client'
 import { useState } from "react";
-
+import Link from "next/link";
 export default function Calculator() {
   const [display, setDisplay] = useState("0");
 
@@ -23,15 +23,47 @@ export default function Calculator() {
       );
     }
   };
-  const handlecash = () => {
+
+
+  const handlecash = async (type) => {
     const isNumber = /^[0-9]+$/.test(display);
-    console.log(isNumber,display,typeof(display))
-    if(isNumber){
-      
+    console.log(isNumber, display, typeof (display))
+    if (isNumber) {
+      const amountNumber = parseInt(display);
+      console.log(amountNumber);
+
+      try {
+        const response = await fetch('/api/senddata', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            type,
+            amount: amountNumber,
+          }),
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          console.log('Data saved:', result);
+          // Optionally, reset the form or provide feedback to the user
+        } else {
+          const errorData = await response.json();
+          console.error('Error:', errorData.error);
+          alert(`Error: ${errorData.error}`);
+        }
+      } catch (error) {
+        console.log("something wrong in frontend", error)
+      }
+    } else {
+      alert("screen per jo num h bo sahi nahi h")
     }
   }
 
   return (
+    <>
+    <Link href="/dashboard">dashboard</Link>
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="w-80 bg-white shadow-lg rounded-lg p-4">
         {/* Display */}
@@ -139,7 +171,7 @@ export default function Calculator() {
             3
           </button>
           <button
-            onClick={handlecash}
+            onClick={() => { handlecash("In") }}
             className="bg-green-300 text-black p-4 rounded font-bold"
           >
             In
@@ -157,7 +189,7 @@ export default function Calculator() {
             .
           </button>
           <button
-            onClick={handlecash}
+            onClick={() => { handlecash("Out") }}
             className="bg-red-300 text-black p-4 rounded font-bold"
           >
             Out
@@ -165,5 +197,6 @@ export default function Calculator() {
         </div>
       </div>
     </div>
-  );
+    </>
+  )
 }
