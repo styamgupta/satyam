@@ -1,6 +1,10 @@
+
 'use client'
 import { useState } from "react";
-import Link from "next/link";
+import { toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
+
+import 'react-toastify/dist/ReactToastify.css';
 export default function Calculator() {
   const [display, setDisplay] = useState("0");
 
@@ -14,7 +18,9 @@ export default function Calculator() {
         // Evaluate the expression
         setDisplay(eval(display).toString());
       } catch {
-        setDisplay("Error"); // Handle invalid expressions
+        setDisplay("Error"); 
+        toast.error("Invalid Expression");
+        // Handle invalid expressions
       }
     } else {
       // Append value to the display
@@ -27,10 +33,8 @@ export default function Calculator() {
 
   const handlecash = async (type) => {
     const isNumber = /^[0-9]+$/.test(display);
-    console.log(isNumber, display, typeof (display))
     if (isNumber) {
       const amountNumber = parseInt(display);
-      console.log(amountNumber);
 
       try {
         const response = await fetch('/api/senddata', {
@@ -46,24 +50,30 @@ export default function Calculator() {
 
         if (response.ok) {
           const result = await response.json();
-          console.log('Data saved:', result);
+          console.log('Data saved:');
+          toast.success(`Amount ${amountNumber} ${type === "In" ? "deposited" : "withdrawn"} successfully!`);
+
           // Optionally, reset the form or provide feedback to the user
         } else {
           const errorData = await response.json();
           console.error('Error:', errorData.error);
-          alert(`Error: ${errorData.error}`);
+          toast.error(`Error: ${errorData.error}`);
+
         }
       } catch (error) {
         console.log("something wrong in frontend", error)
+        toast.error("An error occurred. Please try again.");
+
       }
     } else {
-      alert("screen per jo num h bo sahi nahi h")
+      alert("Screen value Not to be store")
+      toast.error("value must be a valid number.");
+
     }
   }
 
   return (
     <>
-    <Link href="/dashboard">dashboard</Link>
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="w-80 bg-white shadow-lg rounded-lg p-4">
         {/* Display */}
@@ -197,6 +207,13 @@ export default function Calculator() {
         </div>
       </div>
     </div>
+    <ToastContainer /> {/* Add the ToastContainer */}
+
     </>
-  )
-}
+  );
+};
+
+
+
+
+   

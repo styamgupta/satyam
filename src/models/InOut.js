@@ -19,10 +19,7 @@ const InOutSchema = new mongoose.Schema({
     required: true,
     min: 0, // Amount cannot be negative
   },
-  remarks: {
-    type: String,
-    default: "", // Optional field
-  },
+  
 });
 
 // Define or reuse the model
