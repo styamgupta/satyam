@@ -6,7 +6,7 @@ async function dbconnect() {
     }
     try {
         
-        const db = await mongoose.connect("mongodb://127.0.0.1:27017/userdata" || "",{})
+        const db = await mongoose.connect(process.env.MONGO_URI || "",{})
 
         connection.isconnected=db.connections[0].readyState
           console.log("database connected first time");
