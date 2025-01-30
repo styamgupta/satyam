@@ -32,7 +32,6 @@ export default function Calculator() {
       toast.error("Please enter a valid number before submitting.");
       return;
     }
-
     const amountNumber = parseFloat(display); // Supports decimals
 
     try {
