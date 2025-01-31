@@ -1,6 +1,8 @@
+import { Analytics } from '@vercel/analytics/next';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./componant/Navbar";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +27,7 @@ export default function RootLayout({ children }) {
       >
         <Navbar/>
         {children}
+         <Analytics />
       </body>
     </html>
   );
