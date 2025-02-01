@@ -37,12 +37,7 @@ export default function Home() {
         ease: "power2.out",
       });
     });
-  }, []);
-  useEffect(() => {
-    gsap.killTweensOf("*"); // Stops animations
-    gsap.to("body", { opacity: 1, duration: 0.1 }); // Restores visibility
-  }, []);
-  
+  }, []);  
 
   return (
 <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
