@@ -15,7 +15,7 @@ export default function Navbar() {
             href="/home"
             className="text-white hover:text-gray-200 transition duration-300"
           >
-            Home
+            Homy
           </Link>
           <Link
             href="/dashboard"
