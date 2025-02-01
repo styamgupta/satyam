@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import Head from 'next/head';
 
 export default function Dashboard() {
   const [data, setData] = useState([]);
@@ -55,6 +56,15 @@ export default function Dashboard() {
 
   return (
     <>
+      <Head>
+        <title>Dashboard - Data Fetch by Date</title>
+        <meta name="description" content="View and manage data for specific dates. See deposits and withdrawals on the dashboard with real-time calculations." />
+        <meta name="keywords" content="dashboard, data, deposits, withdrawals, balance, financial data, date selection" />
+        <meta name="author" content="Satyam" />
+        <meta property="og:title" content="Dashboard - Data Fetch by Date" />
+        <meta property="og:description" content="Check detailed records of deposits and withdrawals by date on this financial dashboard." />
+        <meta property="og:url" content="https://inventory-amber-iota.vercel.app/dashboard" /> {/* Your actual URL */}
+      </Head>
       <div className="min-h-screen bg-gray-100 p-6">
         <div className="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
           {/* Header */}

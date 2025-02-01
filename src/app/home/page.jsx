@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast, ToastContainer } from 'react-toastify';
 import { evaluate } from "mathjs";
 import 'react-toastify/dist/ReactToastify.css';
-
+import Head from "next/head";
 
 export default function Calculator() {
     const [display, setDisplay] = useState("0");
@@ -44,6 +44,7 @@ export default function Calculator() {
   
         if (response.ok) {
           toast.success(`Amount ${amountNumber} ${type === "In" ? "deposited" : "withdrawn"} successfully!`);
+          setDisplay("0");
         } else {
           const errorData = await response.json();
           toast.error(`Error: ${errorData.error}`);
@@ -56,6 +57,15 @@ export default function Calculator() {
   
     return (
       <>
+       <Head>
+          <title>Calculator | Manage Deposits and Withdrawals</title>
+          <meta name="description" content="A simple calculator for managing deposits and withdrawals. Enter amounts and calculate your balance easily!" />
+          <meta name="keywords" content="calculator, deposit, withdrawal, manage balance, math calculator, web calculator" />
+          <meta name="author" content="Satyam" />
+          <meta property="og:title" content="Calculator | Manage Deposits and Withdrawals" />
+          <meta property="og:description" content="Use this calculator to manage deposits and withdrawals with ease. Enter the amounts and calculate your balance." />
+          <meta property="og:url" content="https://inventory-amber-iota.vercel.app/home" /> {/* Replace with your URL */}
+        </Head>
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
           <div className="w-80 bg-white shadow-lg rounded-lg p-4">
             <div className="mb-4 text-black text-right text-2xl font-mono bg-gray-200 p-4 rounded">

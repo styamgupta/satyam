@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
-
+import Head from "next/head";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -37,32 +37,42 @@ export default function Home() {
         ease: "power2.out",
       });
     });
-  }, []);  
+  }, []);
 
   return (
-<div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-{/* Hero Section */}
+
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+      <Head>
+        <title>Satyam | Full-Stack Developer</title>
+        <meta name="description" content="Satyam is a Full-Stack Developer specializing in React, Next.js, and building scalable, performant web applications." />
+        <meta name="keywords" content="Full-Stack Developer, React, Next.js, Tailwind CSS, MongoDB, Vercel, Web Developer" />
+        <meta name="author" content="Satyam" />
+        <meta property="og:title" content="Satyam | Full-Stack Developer" />
+        <meta property="og:description" content="Satyam is a Full-Stack Developer with expertise in React, Next.js, and building scalable web apps." />
+        <meta property="og:url" content="https://inventory-amber-iota.vercel.app" />
+      </Head>
+      {/* Hero Section */}
       <section
         ref={heroRef}
         className="h-screen flex flex-col md:flex-row items-center justify-center md:justify-between px-10"
       >
         {/* Text Content */}
         <div className="md:w-1/2 text-center md:text-left space-y-6">
-        <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text drop-shadow-lg">
-        <TypeAnimation
-          sequence={[
-            "Hi, I'm SATYAM", // First text
-            1500, // Delay
-            "A Full-Stack Developer", // Second text
-            1500,
-            "I Love Building Scalable Apps", // Third text
-            1500,
-          ]}
-          wrapper="span"
-          speed={50} // Typing speed
-          repeat={Infinity} // Infinite loop
-        />
-        </h1>
+          <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text drop-shadow-lg">
+            <TypeAnimation
+              sequence={[
+                "Hi, I'm SATYAM", // First text
+                1500, // Delay
+                "A Full-Stack Developer", // Second text
+                1500,
+                "I Love Building Scalable Apps", // Third text
+                1500,
+              ]}
+              wrapper="span"
+              speed={50} // Typing speed
+              repeat={Infinity} // Infinite loop
+            />
+          </h1>
         </div>
 
         {/* Hero Image */}
