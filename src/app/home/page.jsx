@@ -43,7 +43,13 @@ export default function Calculator() {
         });
   
         if (response.ok) {
-          toast.success(`Amount ${amountNumber} ${type === "In" ? "deposited" : "withdrawn"} successfully!`);
+          if(type === "In"){
+
+            toast.success(`Amount ${amountNumber} "deposited" successfully!`);
+          }else{
+            toast.warn(`Amount ${amountNumber} "withdrawn" successfully!`);
+            
+          }
           setDisplay("0");
         } else {
           const errorData = await response.json();
