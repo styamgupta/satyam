@@ -12,7 +12,7 @@ export default function Navbar() {
         {/* Navigation Links */}
         <div className="space-x-4">
           <Link
-            href="/"
+            href="/home"
             className="text-white hover:text-gray-200 transition duration-300"
           >
             Home

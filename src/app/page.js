@@ -1,104 +1,130 @@
-'use client';
-import { useState } from "react";
-import { toast, ToastContainer } from 'react-toastify';
-import { evaluate } from "mathjs";
-import 'react-toastify/dist/ReactToastify.css';
+"use client";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import Image from "next/image";
+import { TypeAnimation } from "react-type-animation";
 
-export default function Calculator() {
-  const [display, setDisplay] = useState("0");
 
-  const handleButtonClick = (value) => {
-    if (value === "C") {
-      setDisplay("0");
-    } else if (value === "=") {
-      try {
-        setDisplay(evaluate(display).toString());
-      } catch {
-        setDisplay("Error");
-        toast.error("Invalid Expression");
-      }
-    } else if (value === ".") {
-      if (display.includes(".")) return; // Prevent multiple decimals
-      setDisplay((prev) => prev + ".");
-    } else {
-      setDisplay((prev) => (prev === "0" || prev === "Error" ? value : prev + value));
-    }
-  };
 
-  const handleClick = async (type) => {
-    const isNumber = /^-?\d+(\.\d+)?$/.test(display); // Updated regex for negatives/decimals
+gsap.registerPlugin(ScrollTrigger);
 
-    if (!isNumber) {
-      toast.error("Please enter a valid number before submitting.");
-      return;
-    }
-    const amountNumber = parseFloat(display); // Supports decimals
+export default function Home() {
+  const heroRef = useRef(null);
+  const projectCardsRef = useRef([]);
 
-    try {
-      const response = await fetch('/api/senddata', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, amount: amountNumber }),
+  useEffect(() => {
+    // Hero section animation
+    gsap.from(heroRef.current.children, {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      stagger: 0.2,
+      ease: "power2.out",
+    });
+
+    // Project cards animation
+    projectCardsRef.current.forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 70%",
+        },
+        duration: 1,
+        y: 30,
+        opacity: 0,
+        delay: i * 0.2,
+        ease: "power2.out",
       });
-
-      if (response.ok) {
-        toast.success(`Amount ${amountNumber} ${type === "In" ? "deposited" : "withdrawn"} successfully!`);
-      } else {
-        const errorData = await response.json();
-        toast.error(`Error: ${errorData.error}`);
-      }
-    } catch (error) {
-      console.error("Something went wrong:", error);
-      toast.error("An error occurred. Please try again.");
-    }
-  };
+    });
+  }, []);
+  useEffect(() => {
+    gsap.killTweensOf("*"); // Stops animations
+    gsap.to("body", { opacity: 1, duration: 0.1 }); // Restores visibility
+  }, []);
+  
 
   return (
-    <>
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="w-80 bg-white shadow-lg rounded-lg p-4">
-          <div className="mb-4 text-black text-right text-2xl font-mono bg-gray-200 p-4 rounded">
-            {display}
-          </div>
+<div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+{/* Hero Section */}
+      <section
+        ref={heroRef}
+        className="h-screen flex flex-col md:flex-row items-center justify-center md:justify-between px-10"
+      >
+        {/* Text Content */}
+        <div className="md:w-1/2 text-center md:text-left space-y-6">
+        <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text drop-shadow-lg">
+        <TypeAnimation
+          sequence={[
+            "Hi, I'm SATYAM GUPTA", // First text
+            1500, // Delay
+            "A Full-Stack Developer", // Second text
+            1500,
+            "I Love Building Scalable Apps", // Third text
+            1500,
+          ]}
+          wrapper="span"
+          speed={50} // Typing speed
+          repeat={Infinity} // Infinite loop
+        />
+        </h1>
+        </div>
 
-          <div className="grid grid-cols-4 gap-2">
-            {["C", "/", "*", "-"].map((btn) => (
-              <button key={btn} onClick={() => handleButtonClick(btn)} className="bg-blue-500 text-white p-4 rounded font-bold">
-                {btn}
-              </button>
-            ))}
+        {/* Hero Image */}
+        <div className="md:w-1/2 flex justify-center">
+          <Image
+            src="/hero-image.png" // Replace with your image path
+            alt="Developer working"
+            width={400}
+            height={400}
+            priority
+            className="rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+      </section>
 
-            {["7", "8", "9", "+"].map((btn) => (
-              <button key={btn} onClick={() => handleButtonClick(btn)} className="bg-gray-300 text-black p-4 rounded font-bold">
-                {btn}
-              </button>
-            ))}
+      {/* About Section */}
+      <section className="py-20 px-8">
+        <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text">
+          About
+        </h2>
+        <div className="flex justify-center">
+          <div
+            ref={(el) => (projectCardsRef.current[0] = el)}
+            className="p-6 max-w-2xl mx-auto bg-gray-900 rounded-xl shadow-md space-y-4 hover:shadow-xl transition-shadow duration-300 border border-gray-800 hover:border-purple-500/60 transform hover:scale-105"
+          >
+            <h1 className="text-2xl font-bold text-white">Hey there! 👋</h1>
+            <p className="text-gray-400">
+              I'm a <strong>FullStack Website Developer</strong> with a passion
+              for building fast, scalable, and modern web applications. I
+              specialize in <strong>React, Next.js, Tailwind CSS,</strong> and
+              API integrations, crafting seamless user experiences with
+              optimized performance.
+            </p>
 
-            {["4", "5", "6", "="].map((btn) => (
-              <button key={btn} onClick={() => handleButtonClick(btn)} className={`p-4 rounded font-bold ${btn === "=" ? "bg-green-500 text-white" : "bg-gray-300 text-black"}`}>
-                {btn}
-              </button>
-            ))}
+            <div>
+              <h2 className="text-xl font-semibold text-white">💡 What I Do:</h2>
+              <ul className="list-disc pl-5 text-gray-400 space-y-2">
+                <li>✅ Develop dynamic and server-rendered applications with Next.js</li>
+                <li>✅ Create responsive & visually appealing UI using Tailwind CSS</li>
+                <li>✅ Optimize performance with SSR & SSG</li>
+                <li>✅ Work with APIs, databases, and authentication systems</li>
+                <li>✅ Deploy and manage applications on Vercel</li>
+              </ul>
+            </div>
 
-            {["1", "2", "3", "In"].map((btn) => (
-              <button key={btn} onClick={() => btn === "In" ? handleClick("In") : handleButtonClick(btn)} className={`p-4 rounded font-bold ${btn === "In" ? "bg-green-300 text-black" : "bg-gray-300 text-black"}`}>
-                {btn}
-              </button>
-            ))}
-
-            <button onClick={() => handleButtonClick("0")} className="col-span-2 bg-gray-300 text-black p-4 rounded font-bold">
-              0
-            </button>
-            <button onClick={() => handleButtonClick(".")} className="bg-gray-300 text-black p-4 rounded font-bold">
-              .
-            </button>
-            <button onClick={() => handleClick("Out")} className="bg-red-300 text-black p-4 rounded font-bold">
-              Out
-            </button>
+            <div>
+              <h2 className="text-xl font-semibold text-white">🚀 Tech Stack:</h2>
+              <ul className="list-disc pl-5 text-gray-400 space-y-2">
+                <li>🔹 <strong>Frontend:</strong> Next.js, React, Tailwind CSS</li>
+                <li>🔹 <strong>Backend:</strong> Node.js, Express</li>
+                <li>🔹 <strong>Database:</strong> MongoDB</li>
+                <li>🔹 <strong>Tools & DevOps:</strong> Git, Vercel</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <ToastContainer />
-    </>
+      </section>
+    </div>
   );
 }
