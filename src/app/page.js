@@ -56,7 +56,7 @@ export default function Home() {
         <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text drop-shadow-lg">
         <TypeAnimation
           sequence={[
-            "Hi, I'm SATYAM GUPTA", // First text
+            "Hi, I'm SATYAM", // First text
             1500, // Delay
             "A Full-Stack Developer", // Second text
             1500,
