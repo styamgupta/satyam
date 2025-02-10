@@ -1,6 +1,6 @@
 'use client';
 import { useState } from "react";
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { evaluate } from "mathjs";
 import 'react-toastify/dist/ReactToastify.css';
 import Head from "next/head";
@@ -115,7 +115,6 @@ export default function Calculator() {
             </div>
           </div>
         </div>
-        <ToastContainer />
       </>
     );
   }

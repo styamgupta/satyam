@@ -5,6 +5,9 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import Head from "next/head";
+import { useSearchParams } from "next/navigation"; // Next.js ke liye
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +15,19 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Home() {
   const heroRef = useRef(null);
   const projectCardsRef = useRef([]);
+
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    // Check karein ki search params mein 'msg' hai ya nahi
+    const msg = searchParams.get("msg");
+
+    if (msg) {
+      toast.warn("Already Logged In");
+    }
+    // Aur bhi messages ke liye conditions add kar sakte hain
+  }, [searchParams]);
+
 
   useEffect(() => {
     // Hero section animation

@@ -1,9 +1,10 @@
 import mongoose from "mongoose";
 
 const InOutSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    default:"satyam"
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'user',  // Reference to User model
+    required: true,
   },
   time: {
     type: Date,
