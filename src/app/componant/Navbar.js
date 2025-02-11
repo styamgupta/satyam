@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useRouter } from 'next/navigation';
 import {ClipLoader} from 'react-spinners'
+import Image from 'next/image'
 
 export default function Navbar() {
   const router = useRouter();
@@ -65,7 +66,8 @@ export default function Navbar() {
 
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo or Title */}
-        <div className="text-white font-bold text-2xl">
+        <div className="flex mx-2 rounded-lg text-white font-bold text-2xl">
+          <Image src="/ma.png" width={30} height={30} alt='logo' priority/>
           <Link href="/">Inventory</Link>
         </div>
 
