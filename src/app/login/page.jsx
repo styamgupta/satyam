@@ -1,5 +1,5 @@
 "use client"
-import { useEffect } from "react";
+import { useEffect,Suspense } from "react";
 import { useSearchParams } from "next/navigation"; // Next.js ke liye
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -20,7 +20,11 @@ const Login = () => {
 
   return (
     <>
+        <Suspense fallback={<div>Loading...</div>}>
+
       <AuthForm type="login" />
+      </Suspense>
+
     </>
   );
 };
