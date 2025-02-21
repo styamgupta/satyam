@@ -14,11 +14,11 @@ export async function middleware(req) {
   if (!token) {
     if (req.nextUrl.pathname.startsWith('/dashboard') || req.nextUrl.pathname.startsWith('/home'))
 
-      return NextResponse.redirect(new URL('/login?msg=Please_login_first', req.url));
+      return NextResponse.redirect(new URL('/login', req.url));
       
   } else {
     if (req.nextUrl.pathname.startsWith('/login') || req.nextUrl.pathname.startsWith('/signup')) {
-      return NextResponse.redirect(new URL('/?msg=already_logged_in', req.url));
+      return NextResponse.redirect(new URL('/', req.url));
 
     }
   }

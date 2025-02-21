@@ -1,21 +1,30 @@
-import mongoose, { connection } from "mongoose";
+import mongoose from "mongoose";
+
+let isConnected = false; // ✅ Track connection status
 
 async function dbconnect() {
-    
-    if(connection.isconnected){
-        console.log("alredy connected to database")
+    if (isConnected) {
+        console.log("✅ Already connected to MongoDB");
+        return;
     }
-    try {
-        
-        const db = await mongoose.connect("mongodb+srv://satyamguptasg1234asd:Satyam%402024@cluster0.ugfa9.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"|| "",{})
 
-        connection.isconnected=db.connections[0].readyState
-          console.log("database connected first time");
-    
+    try {
+        const db = await mongoose.connect(process.env.MONGO_URI || "", {
+            serverSelectionTimeoutMS: 5000, // ⏳ Timeout handle karo
+            connectTimeoutMS: 10000
+        });
+
+        isConnected = db.connections[0].readyState;
+        console.log("🚀 MongoDB connected successfully!");
+
     } catch (error) {
-        console.log("database connection failed", error);
-        
-        process.exit(1)
+        console.error("❌ Database connection failed:", error.message);
+
+        // ✅ Internet weak hone ka message detect karo
+        if (error.message.includes("ETIMEDOUT") || error.message.includes("ETIMEOUT")) {
+            console.error("⚠️ Your internet connection is weak!");
+        }
     }
 }
+
 export default dbconnect;

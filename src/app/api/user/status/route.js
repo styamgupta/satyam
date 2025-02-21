@@ -25,10 +25,15 @@ export async function GET() {
         );
 
     } catch (error) {
-        console.error("Error:", error);
-        return NextResponse.json(
-            { error: "Invalid or expired token" },
+        console.error("JWT Error:", error);
+
+        // ✅ Token expire hone par cookie clear karo
+        const response = NextResponse.json(
+            { authenticated: false, error: "session expired login again" },
             { status: 401 }
         );
+
+        response.cookies.set("token", "", { maxAge: 0, path: "/" }); // Clear token cookie
+        return response;
     }
 }

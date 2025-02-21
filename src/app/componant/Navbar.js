@@ -67,7 +67,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo or Title */}
         <div className="flex mx-2 rounded-lg text-white font-bold text-2xl">
-          <Image src="/ma.png" width={30} height={30} alt='logo' priority/>
+          {/* <Image src="/ma.png" width={30} height={30} alt="Developer working" */}
+            {/* className="rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"/> */}
           <Link href="/">Inventory</Link>
         </div>
 
