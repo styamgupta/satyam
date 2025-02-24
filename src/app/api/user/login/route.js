@@ -1,3 +1,4 @@
+export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/connectdb";
 import UserModel from "@/models/user";
@@ -5,7 +6,6 @@ import bcrypt from "bcrypt";
 import jwt from 'jsonwebtoken'
 import { cookies } from "next/headers"; // Server-side cookies ke liye
 
-export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 
 export async function POST(request) {
   await dbConnect();

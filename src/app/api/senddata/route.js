@@ -1,9 +1,9 @@
+export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 // app/api/senddata/route.js
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/connectdb';
 import InOut from '@/models/InOut';
 import UserModel from '@/models/user';
-export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 
 export async function POST(request) {
   try {
