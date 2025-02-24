@@ -27,6 +27,7 @@ export async function middleware(req) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)',
-  ],
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)' ],
+  runtime: 'nodejs', // Edge Runtime के बजाय Node.js Runtime का उपयोग करें
+
 }
