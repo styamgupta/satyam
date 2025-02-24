@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import InOut from '@/models/InOut';
 import dbconnect from '@/lib/connectdb';
+export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 
 export async function GET(req) {
   try {

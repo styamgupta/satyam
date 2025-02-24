@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 
 export async function POST() {
     // ✅ Token Delete Karna

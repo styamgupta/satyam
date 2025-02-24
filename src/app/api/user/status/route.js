@@ -4,6 +4,8 @@ import { cookies } from "next/headers"; // Server-side cookies ke liye
 
 const SECRET_KEY = process.env.JWT_SECRET; // Isko .env me rakho
 
+export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
+
 export async function GET() {
     try {
 
