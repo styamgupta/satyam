@@ -1,25 +1,42 @@
+import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { jwtVerify } from 'jose'; // Use jose for JWT verification
+import { TextEncoder } from 'util'; // For encoding the secret key
 
-import { NextResponse } from 'next/server'
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
-const SECRET_KEY = process.env.JWT_SECRET; // Isko .env me rakho
-
+const SECRET_KEY = new TextEncoder().encode(process.env.JWT_SECRET); // Encode the secret key
 
 export async function middleware(req) {
-  // 'token' कुकी की जाँच करें
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token");
-  const url = req.URL;
-  // यदि कुकी मौजूद नहीं है, तो उपयोगकर्ता को लॉगिन पृष्ठ पर रीडायरेक्ट करें
+  const cookieStore = cookies();
+  const token = cookieStore.get('token');
+
+  // If the token is missing, redirect to login for protected routes
   if (!token) {
-    if (req.nextUrl.pathname.startsWith('/dashboard') || req.nextUrl.pathname.startsWith('/home'))
-
+    if (req.nextUrl.pathname.startsWith('/dashboard') || req.nextUrl.pathname.startsWith('/home')) {
       return NextResponse.redirect(new URL('/login', req.url));
-      
+    }
   } else {
-    if (req.nextUrl.pathname.startsWith('/login') || req.nextUrl.pathname.startsWith('/signup')) {
-      return NextResponse.redirect(new URL('/', req.url));
+    try {
+      // Verify the token using jose
+      const { payload } = await jwtVerify(token.value, SECRET_KEY);
 
+      // If the token is valid and the user tries to access login/signup, redirect to home
+      if (req.nextUrl.pathname.startsWith('/login') || req.nextUrl.pathname.startsWith('/signup')) {
+        return NextResponse.redirect(new URL('/', req.url));
+      }
+    } catch (error) {
+      console.error('JWT Verification Error:', error);
+
+      // If the token is invalid or expired, clear the cookie and redirect to login
+      const response = NextResponse.redirect(new URL('/login', req.url));
+      response.cookies.set('token', '', {
+        maxAge: 0, // Expire immediately
+        path: '/', // Ensure the cookie is cleared for all paths
+        httpOnly: true, // Ensure the cookie is HTTP-only
+        secure: process.env.NODE_ENV === 'production', // Enable in production (HTTPS only)
+        sameSite: 'strict', // Prevent CSRF attacks
+      });
+
+      return response;
     }
   }
 
@@ -27,7 +44,6 @@ export async function middleware(req) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)' ],
-  runtime: 'nodejs', // Edge Runtime के बजाय Node.js Runtime का उपयोग करें
-
-}
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)'],
+  runtime: 'nodejs', // Use Node.js runtime
+};
