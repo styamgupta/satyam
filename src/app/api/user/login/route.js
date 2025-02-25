@@ -3,9 +3,8 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/connectdb";
 import UserModel from "@/models/user";
 import bcrypt from "bcrypt";
-import jwt from 'jsonwebtoken'
+import { SignJWT } from "jose"; // Use jose for JWT
 import { cookies } from "next/headers"; // Server-side cookies ke liye
-
 
 export async function POST(request) {
   await dbConnect();
@@ -19,40 +18,42 @@ export async function POST(request) {
         { status: 400 }
       );
     }
+
     // Find user by email
     const user = await UserModel.findOne({ email });
     if (!user) {
       return NextResponse.json(
-        { error: "input valid data" },
+        { error: "Invalid credentials" },
         { status: 400 }
       );
-    } else {
-      // If user exists, compare passwords for login
-      const isMatch = await bcrypt.compare(password, user.password);
-      if (!isMatch) {
-        return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
-      }
-      // ✅ JWT Token Generate Karo
-      const token = jwt.sign(
-        { email,password},
-        process.env.JWT_SECRET ,
-        { expiresIn: "8d" } // 8 din ke liye valid
-      );
-
-      // ✅ Secure Cookie Me Token Store Karo
-    await cookies().set("token", token, {
-        httpOnly: true, // JavaScript access nahi kar sakta
-        secure: true, // Sirf HTTPS pe kaam karega
-        sameSite: "Strict", // CSRF attack prevent karega
-        maxAge: 24*8 * 60 * 60 * 1000 // 1 din tak valid rahega
-      });
-
-      return NextResponse.json(
-        { message: "Login successful", token },
-        { status: 200 }
-      );
-
     }
+
+    // If user exists, compare passwords for login
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+    }
+
+    // ✅ JWT Token Generate Karo using jose
+    const secret = new TextEncoder().encode(process.env.JWT_SECRET); // Encode the secret key
+    const token = await new SignJWT({ email, password })
+      .setProtectedHeader({ alg: "HS256" }) // Use HMAC SHA-256 algorithm
+      .setExpirationTime("8d") // Token expires in 8 days
+      .sign(secret); // Sign the token with the secret key
+
+    // ✅ Secure Cookie Me Token Store Karo
+    cookies().set("token", token, {
+      httpOnly: true, // JavaScript access nahi kar sakta
+      secure: true, // Sirf HTTPS pe kaam karega
+      sameSite: "strict", // CSRF attack prevent karega
+      maxAge: 8 * 24 * 60 * 60, // 8 days in seconds
+    });
+
+    return NextResponse.json(
+      { message: "Login successful", token },
+      { status: 200 }
+    );
+
   } catch (error) {
     console.error("Error:", error);
     return NextResponse.json(

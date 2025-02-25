@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import Head from "next/head";
-import { useSearchParams } from "next/navigation"; // Next.js ke liye
+// import  useSearchParams  from "next/navigation"; // Next.js ke liye+
 import "react-toastify/dist/ReactToastify.css";
 
 
@@ -15,7 +15,7 @@ export default function Home() {
   const heroRef = useRef(null);
   const projectCardsRef = useRef([]);
 
-  const searchParams = useSearchParams();
+  // const searchParams = useSearchParams();
 
   useEffect(() => {
     // Hero section animation

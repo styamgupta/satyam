@@ -1,9 +1,9 @@
 export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
+import { jwtVerify } from "jose"; // Use jose for Edge compatibility
 import { cookies } from "next/headers"; // Server-side cookies ke liye
 
-const SECRET_KEY = process.env.JWT_SECRET; // Isko .env me rakho
+const SECRET_KEY = new TextEncoder().encode(process.env.JWT_SECRET); // Encode the secret key
 
 
 export async function GET() {
@@ -19,13 +19,14 @@ export async function GET() {
         }
 
         // ✅ Verify the token
-        const decoded = jwt.verify(token.value, SECRET_KEY);
+          // ✅ Verify the token using jose
+          const { payload } = await jwtVerify(token.value, SECRET_KEY);
 
-        // ✅ If the token is valid, return the authenticated response
-        return NextResponse.json(
-            { authenticated: true, data: decoded },
-            { status: 200 }
-        );
+          // ✅ If the token is valid, return the authenticated response
+          return NextResponse.json(
+              { authenticated: true, data: payload },
+              { status: 200 }
+          );
     } catch (error) {
         console.error("JWT Error:", error);
 
