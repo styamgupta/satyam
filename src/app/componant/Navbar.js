@@ -23,6 +23,8 @@ export default function Navbar() {
 
         const data = await response.json();
         if (response.ok) {
+          console.log(data);
+          
           setIsAuthenticated(data.authenticated); // Update state based on API response
         } else {
           console.error('Failed to fetch authentication status:', data.error);
@@ -47,6 +49,7 @@ export default function Navbar() {
       });
 
       const data = await response.json();
+
       if (response.ok) {
         toast.success('Logout successful!');
         setIsAuthenticated(false); // Update state to reflect logout

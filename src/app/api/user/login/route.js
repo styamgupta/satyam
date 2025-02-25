@@ -36,7 +36,7 @@ export async function POST(request) {
       const token = jwt.sign(
         { email,password},
         process.env.JWT_SECRET ,
-        { expiresIn: "1d" } // 1 din ke liye valid
+        { expiresIn: "8d" } // 8 din ke liye valid
       );
 
       // ✅ Secure Cookie Me Token Store Karo
@@ -44,7 +44,7 @@ export async function POST(request) {
         httpOnly: true, // JavaScript access nahi kar sakta
         secure: true, // Sirf HTTPS pe kaam karega
         sameSite: "Strict", // CSRF attack prevent karega
-        maxAge: 24 * 60 * 60 * 1000 // 1 din tak valid rahega
+        maxAge: 24*8 * 60 * 60 * 1000 // 1 din tak valid rahega
       });
 
       return NextResponse.json(

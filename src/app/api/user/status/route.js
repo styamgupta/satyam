@@ -13,29 +13,44 @@ export async function GET() {
         const token = cookieStore.get("token");
         if (!token) {
             return NextResponse.json(
-                { authenticated:false },
-                { status: 200 }
+                { authenticated: false },
+                { status: 401 }
             );
         }
 
-        // ✅ Token verify karo
-       const verify= jwt.verify(token.value, SECRET_KEY);
+        // ✅ Verify the token
+        const decoded = jwt.verify(token.value, SECRET_KEY);
 
+        // ✅ If the token is valid, return the authenticated response
         return NextResponse.json(
-            {authenticated:true },
+            { authenticated: true, data: decoded },
             { status: 200 }
         );
-
     } catch (error) {
         console.error("JWT Error:", error);
 
-        // ✅ Token expire hone par cookie clear karo
+        // ✅ Handle specific JWT errors
+        let errorMessage = "An error occurred";
+        if (error instanceof jwt.TokenExpiredError) {
+            errorMessage = "Session expired. Please log in again.";
+        } else if (error instanceof jwt.JsonWebTokenError) {
+            errorMessage = "Invalid token. Please log in again.";
+        }
+
+        // ✅ Clear the token cookie if it's invalid or expired
         const response = NextResponse.json(
-            { authenticated: false, error: "session expired login again" },
+            { authenticated: false, error: errorMessage },
             { status: 401 }
         );
 
-        response.cookies.set("token", "", { maxAge: 0, path: "/" }); // Clear token cookie
+        response.cookies.set("token", "", {
+            maxAge: 0, // Expire immediately
+            path: "/", // Ensure the cookie is cleared for all paths
+            httpOnly: true, // Ensure the cookie is HTTP-only
+            secure: process.env.NODE_ENV === "production", // Enable in production (HTTPS only)
+            sameSite: "strict", // Prevent CSRF attacks
+        });
+
         return response;
     }
 }
