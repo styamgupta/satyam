@@ -46,7 +46,7 @@ export async function POST(request) {
       httpOnly: true, // JavaScript access nahi kar sakta
       secure: true, // Sirf HTTPS pe kaam karega
       sameSite: "strict", // CSRF attack prevent karega
-      maxAge: 8 * 24 * 60 * 60, // 8 days in seconds
+      maxAge: 365 * 24 * 60 * 60, // 365 days in seconds
     });
 
     return NextResponse.json(

@@ -8,7 +8,6 @@ const SECRET_KEY = new TextEncoder().encode(process.env.JWT_SECRET); // Encode t
 
 export async function GET() {
     try {
-
         const cookieStore = await cookies();
         const token = cookieStore.get("token");
         if (!token) {

@@ -8,17 +8,13 @@ import Head from "next/head";
 // import  useSearchParams  from "next/navigation"; // Next.js ke liye+
 import "react-toastify/dist/ReactToastify.css";
 
-
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const heroRef = useRef(null);
   const projectCardsRef = useRef([]);
 
-  // const searchParams = useSearchParams();
-
   useEffect(() => {
-    // Hero section animation
     gsap.from(heroRef.current.children, {
       duration: 1,
       y: 50,
@@ -87,6 +83,7 @@ export default function Home() {
             width={400}
             height={400}
             className="rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+            
           />
         </div>
       </section>

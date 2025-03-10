@@ -4,8 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useRouter } from 'next/navigation';
-import {ClipLoader} from 'react-spinners'
-import Image from 'next/image'
+import { ClipLoader } from 'react-spinners'
+import Profile from './Profile';
 
 export default function Navbar() {
   const router = useRouter();
@@ -23,8 +23,6 @@ export default function Navbar() {
 
         const data = await response.json();
         if (response.ok) {
-          console.log(data);
-          
           setIsAuthenticated(data.authenticated); // Update state based on API response
         } else {
           console.error('Failed to fetch authentication status:', data.error);
@@ -71,7 +69,7 @@ export default function Navbar() {
         {/* Logo or Title */}
         <div className="flex mx-2 rounded-lg text-white font-bold text-2xl">
           {/* <Image src="/ma.png" width={30} height={30} alt="Developer working" */}
-            {/* className="rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"/> */}
+          {/* className="rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"/> */}
           <Link href="/">Inventory</Link>
         </div>
 
@@ -80,31 +78,34 @@ export default function Navbar() {
           <Link href="/home" className="text-white hover:text-gray-200 transition duration-300">
             Home
           </Link>
-          <Link href="/dashboard" className="text-white hover:text-gray-200 transition duration-300">
+          <Link href="/dashboard" className="my-1text-white hover:text-gray-200 transition duration-300">
             Dashboard
           </Link>
 
-          {/* Show loading state only in the login/logout area */}
-          {loading ? (
-            <ClipLoader color="#ffffff" size={15} />
-          ) : isAuthenticated ? (
-            <button
-              onClick={handleLogout}
-              className="text-white hover:text-gray-200 transition duration-300"
-              disabled={isLoading}
-              aria-label="Logout"
-            >
-              {isLoading ? <ClipLoader color="#ffffff" size={15} /> : 'Logout'}
-            </button>
-          ) : (
+            {/* Show loading state only in the login/logout area */}
+            {loading ? (
+              <ClipLoader color="#ffffff" size={15} />
+            ) : isAuthenticated ? (
+             
+              <Profile />
+              
+              // <button
+              //   onClick={handleLogout}
+              //   className="text-white hover:text-gray-200 transition duration-300"
+              //   disabled={isLoading}
+              //   aria-label="Logout"
+              // >
+              //   {isLoading ? <ClipLoader color="#ffffff" size={15} /> : 'Logout'}
+              // </button>
+            ) : (
 
-            <Link href="/login" className="text-white hover:text-gray-200 transition duration-300">
-              Login
-            </Link>
+              <Link href="/login" className="text-white hover:text-gray-200 transition duration-300">
+                Login
+              </Link>
 
-          )}
+            )}
+          </div>
         </div>
-      </div>
     </nav>
-  );
+  )
 };

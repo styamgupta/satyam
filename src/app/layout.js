@@ -5,6 +5,8 @@ import Navbar from "./componant/Navbar";
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ToastContainer, Bounce } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import StoreProvider from './componant/StoreProvider';
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,24 +26,27 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ToastContainer
-          position="bottom-right" // ✅ Correct Position
-          autoClose={5000}
-          closeOnClick={true}
-          rtl={false}
-          pauseOnFocusLoss
-          draggable={true} // ✅ Fixed Syntax
-          pauseOnHover
-          theme="colored"
-          transition={Bounce} // ✅ Imported Bounce
-        />        <Navbar />
-        {children}
-        <SpeedInsights />
-        <Analytics />
-      </body>
+      <StoreProvider>
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+          <ToastContainer
+            position="bottom-right" // ✅ Correct Position
+            autoClose={5000}
+            closeOnClick={true}
+            rtl={false}
+            pauseOnFocusLoss
+            draggable={true} // ✅ Fixed Syntax
+            pauseOnHover
+            theme="colored"
+            transition={Bounce} // ✅ Imported Bounce
+          />        <Navbar />
+          {children}
+          <SpeedInsights />
+          <Analytics />
+        </body>
+      </StoreProvider>
+
     </html>
   );
 }

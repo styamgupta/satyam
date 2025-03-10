@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { jwtVerify } from 'jose'; // Use jose for JWT verification
-import { TextEncoder } from 'util'; // For encoding the secret key
 
+// Use the built-in TextEncoder (no need to import from 'util')
 const SECRET_KEY = new TextEncoder().encode(process.env.JWT_SECRET); // Encode the secret key
 
 export async function middleware(req) {
-  const cookieStore = cookies();
-  const token = cookieStore.get('token');
+  const cookieStore = await cookies();
+  const token =  cookieStore.get('token');
 
   // If the token is missing, redirect to login for protected routes
   if (!token) {
@@ -45,5 +45,4 @@ export async function middleware(req) {
 
 export const config = {
   matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)'],
-  runtime: 'nodejs', // Use Node.js runtime
 };
