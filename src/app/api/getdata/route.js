@@ -1,39 +1,56 @@
-export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
+export const runtime = "nodejs";
 import { NextResponse } from 'next/server';
 import InOut from '@/models/InOut';
+import UserModel from '@/models/user'; // User model import karna zaroori hai
 import dbconnect from '@/lib/connectdb';
 
-export async function GET(req) {
+export async function POST(req) {
   try {
     // Connect to the database
     await dbconnect();
 
-    // Parse query parameters from the request URL
-    const url = new URL(req.url);
-    const date = url.searchParams.get('date'); // Extract the `date` query parameter
+    const { email } = await req.json();
 
-    let startOfDay, endOfDay;
-
-    if (date) {
-      // If a custom date is provided, calculate its range
-      const parsedDate = new Date(date);
-      startOfDay = new Date(parsedDate.setHours(0, 0, 0, 0));
-      endOfDay = new Date(parsedDate.setHours(23, 59, 59, 999));
-    } else {
-      // Default to today's date
-      const today = new Date();
-      startOfDay = new Date(today.setHours(0, 0, 0, 0));
-      endOfDay = new Date(today.setHours(23, 59, 59, 999));
+    // Validate input
+    if (!email) {
+      return NextResponse.json(
+        { error: 'Email is required' },
+        { status: 400 }
+      );
     }
 
-    // Query the database for documents within the date range
-    const data = await InOut.find({
-      time: {
-        $gte: startOfDay,
-        $lte: endOfDay,
-      },
-    });
+    // Find user by email
+    const user = await UserModel.findOne({ email });
+    if (!user) {
+      return NextResponse.json(
+        { error: 'User not found' },
+        { status: 404 }
+      );
+    }
 
+    const pipeline = [
+      {
+        $match: {
+          email: email // Dynamic email from request
+        }
+      },
+      {
+        $sort: {
+          time: -1 // Latest entries first
+        }
+      },
+      {
+        $project: {
+          _id: 1,
+          email: 1,
+          type: 1,
+          amount: 1,
+          time: 1
+        }
+      }
+    ];
+
+    const data = await InOut.aggregate(pipeline);
     return NextResponse.json(
       { success: true, data },
       { status: 200 }

@@ -1,9 +1,9 @@
+import { string } from "mathjs";
 import mongoose from "mongoose";
 
 const InOutSchema = new mongoose.Schema({
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'user',  // Reference to User model
+  email: {
+    type:string,
     required: true,
   },
   time: {
