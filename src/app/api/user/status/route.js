@@ -13,7 +13,6 @@ export async function GET() {
         if (!token) {
             return NextResponse.json(
                 { authenticated: false },
-                { status: 401 }
             );
         }
 

@@ -41,7 +41,7 @@ export default function Home() {
 
   return (
 
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <div className="min-h-screen mt-32 bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
       <Head>
         <title>Satyam | Full-Stack Developer</title>
         <meta name="description" content="Satyam is a Full-Stack Developer specializing in React, Next.js, and building scalable, performant web applications." />

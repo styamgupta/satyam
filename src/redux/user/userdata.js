@@ -1,30 +1,38 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-const initialState = {
-  value: 0,
-}
+// ✅ API call se user fetch karne wala action
+export const fetchUser = createAsyncThunk("user/fetchUser", async () => {
+  const response = await fetch("/api/user/status");
+  const data = await response.json();
+  return data; // API response return karo
+});
 
-export const counterSlice = createSlice({
-  name: 'counter',
-  initialState,
+const userSlice = createSlice({
+  name: "user",
+  initialState: {
+    email: null,
+    status: "idle",
+  },
   reducers: {
-    increment: (state) => {
-      // Redux Toolkit allows us to write "mutating" logic in reducers. It
-      // doesn't actually mutate the state because it uses the Immer library,
-      // which detects changes to a "draft state" and produces a brand new
-      // immutable state based off those changes
-      state.value += 1
-    },
-    decrement: (state) => {
-      state.value -= 1
-    },
-    incrementByAmount: (state, action) => {
-      state.value += action.payload
+    logout: (state) => {
+      state.email = null;
+      state.status = "idle";
     },
   },
-})
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUser.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(fetchUser.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.email = action.payload.data.email; // ✅ Ensure API response has 'data.email'
+      })
+      .addCase(fetchUser.rejected, (state) => {
+        state.status = "failed";
+      });
+  },
+});
 
-// Action creators are generated for each case reducer function
-export const { increment, decrement, incrementByAmount } = counterSlice.actions
-
-export default counterSlice.reducer
+export const { logout } = userSlice.actions;
+export default userSlice.reducer;

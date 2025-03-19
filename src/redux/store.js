@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit'
-import counterReducer from '../redux/user/userdata'
+import userReducer from '../redux/user/userdata'
 
 export const store = configureStore({
   reducer: {
-    counter: counterReducer,
+    user: userReducer, // ✅ Ensure user slice is added
   },
 })
