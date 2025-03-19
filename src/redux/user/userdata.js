@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// ✅ API call se user fetch karne wala action
 export const fetchUser = createAsyncThunk("user/fetchUser", async () => {
   const response = await fetch("/api/user/status");
   const data = await response.json();
@@ -26,10 +25,16 @@ const userSlice = createSlice({
       })
       .addCase(fetchUser.fulfilled, (state, action) => {
         state.status = "succeeded";
-        state.email = action.payload.data.email; // ✅ Ensure API response has 'data.email'
+        // Check if authenticated and data exists
+        if (action.payload.authenticated && action.payload.data && action.payload.data.email) {
+          state.email = action.payload.data.email;
+        } else {
+          state.email = null; // Reset email if not authenticated
+        }
       })
       .addCase(fetchUser.rejected, (state) => {
         state.status = "failed";
+        state.email = null; // Reset email on rejection
       });
   },
 });
