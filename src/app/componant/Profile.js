@@ -69,7 +69,7 @@ const Profile = () => {
           />
           {email ? (
             <>
-              <span>{email}</span>
+              <span className="break-all">{email}</span>
               <hr className="my-2 w-full" />
               <button
                 onClick={handleLogout}
