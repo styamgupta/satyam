@@ -40,7 +40,8 @@ export default function RootLayout({ children }) {
             pauseOnHover
             theme="colored"
             transition={Bounce} // ✅ Imported Bounce
-          />        <Navbar />
+          /> 
+           <Navbar />
           {children}
           <SpeedInsights />
           <Analytics />

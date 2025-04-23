@@ -6,7 +6,7 @@ import Profile from './Profile';
 export default function Navbar() {
   
   return (
-    <nav className="bg-gradient-to-r from-blue-300 to-indigo-500 p-4 shadow-md">
+    <nav className="sticky z-10 bg-transparent bg-gray-800 shadow-md">
 
       <div className="left max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo or Title */}
