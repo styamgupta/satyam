@@ -351,7 +351,7 @@ export default function Home() {
               <p className="text-gray-400 mb-4">Or connect with me on social media</p>
               <div className="flex justify-center gap-4">
                 <Link
-                  href="#"
+                  href="https://github.com/styamgupta"
                   target="_blank"
                   className="p-3 bg-gray-800 rounded-full hover:bg-gray-700 transition-colors hover:scale-110"
                   aria-label="GitHub"
@@ -359,7 +359,7 @@ export default function Home() {
                   <FiGithub className="text-xl" />
                 </Link>
                 <Link
-                  href="#"
+                  href="https://text-changer-sigma.vercel.app"
                   target="_blank"
                   className="p-3 bg-gray-800 rounded-full hover:bg-gray-700 transition-colors hover:scale-110"
                   aria-label="Portfolio"

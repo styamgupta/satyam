@@ -69,20 +69,20 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
-        <h1 className="text-2xl font-bold text-black mb-4">Dashboard</h1>
+    <div className="min-h-screen bg-gray-950 p-6">
+      <div className="max-w-4xl mx-auto bg-balck shadow-lg rounded-lg p-6">
+        <h1 className="text-2xl font-bold text-white mb-4">Dashboard</h1>
 
         {loading ? (
           <div className="text-center py-6">
-            <div className="animate-spin h-8 w-8 border-4 border-blue-500 border-t-transparent rounded-full mx-auto"></div>
+            <div className="animate-spin h-8 w-8 border-4 border-blue-200 border-t-transparent rounded-full mx-auto"></div>
             <p className="mt-2 text-black">Loading...</p>
           </div>
         ) : (
           <div>
             <div className="overflow-x-auto">
               <table className="min-w-full bg-white shadow-md rounded-lg">
-                <thead className="bg-blue-500 text-black">
+                <thead className="bg-blue-100 text-black">
                   <tr>
                     <th className="px-4 py-3 text-left">Time</th>
                     <th className="px-4 py-3 text-left">Type</th>

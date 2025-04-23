@@ -87,9 +87,9 @@ useEffect(()=>{
         <meta property="og:description" content="Use this calculator to manage deposits and withdrawals with ease. Enter the amounts and calculate your balance." />
         <meta property="og:url" content="https://inventory-amber-iota.vercel.app/home" /> {/* Replace with your URL */}
       </Head>
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="w-80 bg-white shadow-lg rounded-lg p-4">
-          <div className="mb-4 text-black text-right text-2xl font-mono bg-gray-200 p-4 rounded">
+      <div className="min-h-screen flex items-center justify-center bg-gray-950">
+        <div className="w-80 bg-black text-white shadow-lg rounded-lg p-4">
+          <div className="mb-4 text-white text-right text-2xl font-mono bg-gray-950-200 p-4 rounded">
             {display}
           </div>
           <div className="grid grid-cols-4 gap-2">

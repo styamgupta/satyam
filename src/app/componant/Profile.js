@@ -59,7 +59,7 @@ const Profile = () => {
       )}
 
       {profileDropdown && (
-        <div className="absolute right-0 mt-12 w-60 bg-gradient-to-t shadow-lg rounded-lg p-4 z-50 flex flex-col items-center">
+        <div className="absolute right-0 mt-12 w-60 bg-black text-white shadow-lg rounded-lg p-4 z-50 flex flex-col items-center">
           <Image
             src="/ma.png"
             width={50}
