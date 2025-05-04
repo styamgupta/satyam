@@ -1,29 +1,45 @@
-import { string } from "mathjs";
 import mongoose from "mongoose";
 
 const InOutSchema = new mongoose.Schema({
   email: {
-    type:string,
+    type: String,
     required: true,
+    trim: true,
+    lowercase: true,
+    match: [/.+\@.+\..+/, 'Please enter a valid email']
   },
   time: {
     type: Date,
-    default: Date.now, // Use function reference, not invocation
+    default: Date.now,
   },
-  type: {
+  msg: {
     type: String,
-    enum: ["In", "Out"], // Valid options are "In" and "Out"
-    required: true,
+    required: true, // Message is required (can be empty string)
+    trim: true,
+    maxlength: 1000, // Limit message length
   },
-  amount: {
-    type: Number, // Amount of payment
-    required: true,
-    min: 0, // Amount cannot be negative
+  fileName: {
+    type: String,
+    trim: true,
   },
-  
+  filePath: {
+    type: String,
+    trim: true,
+  },
+  fileSize: {
+    type: Number,
+  },
+  fileType: {
+    type: String,
+  }
+}, {
+  timestamps: true, // Adds createdAt and updatedAt automatically
 });
 
-// Define or reuse the model
-const UserModel =  mongoose.models.InOut || mongoose.model("InOut", InOutSchema);
+// Add indexes for better query performance
+InOutSchema.index({ email: 1 });
+InOutSchema.index({ createdAt: -1 });
 
-export default UserModel;
+const InOut = mongoose.models.InOut || mongoose.model("InOut", InOutSchema);
+
+export default InOut;

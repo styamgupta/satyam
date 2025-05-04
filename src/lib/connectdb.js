@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 let isConnected = false; // ✅ Track connection status
 
-async function dbconnect() {
+export async function dbconnect() {
     if (isConnected) {
         console.log("✅ Already connected to MongoDB");
         return;
@@ -27,4 +27,3 @@ async function dbconnect() {
     }
 }
 
-export default dbconnect;

@@ -1,15 +1,16 @@
 export const runtime = "nodejs";
 import { NextResponse } from 'next/server';
 import InOut from '@/models/InOut';
-import UserModel from '@/models/user'; // User model import karna zaroori hai
-import dbconnect from '@/lib/connectdb';
+import UserModel from '@/models/user';
+import {dbconnect} from '@/lib/connectdb';
 
 export async function POST(req) {
   try {
     // Connect to the database
     await dbconnect();
 
-    const { email } = await req.json();
+    // Parse request body
+    const { email, limit = 10, page = 1 } = await req.json();
 
     // Validate input
     if (!email) {
@@ -19,46 +20,78 @@ export async function POST(req) {
       );
     }
 
-    // Find user by email
-    const user = await UserModel.findOne({ email });
-    if (!user) {
+    // Check if user exists
+    const userExists = await UserModel.exists({ email });
+    if (!userExists) {
       return NextResponse.json(
         { error: 'User not found' },
         { status: 404 }
       );
     }
 
+    // Calculate skip value for pagination
+    const skip = (page - 1) * limit;
+
+    // Aggregation pipeline with pagination
     const pipeline = [
       {
         $match: {
-          email: email // Dynamic email from request
+          email: email
         }
       },
       {
         $sort: {
-          time: -1 // Latest entries first
+          time: -1
         }
+      },
+      {
+        $skip: skip
+      },
+      {
+        $limit: parseInt(limit)
       },
       {
         $project: {
           _id: 1,
           email: 1,
-          type: 1,
-          amount: 1,
-          time: 1
+          msg: 1,
+          fileName: 1,
+          filePath: 1,
+          fileSize: 1,
+          fileType: 1,
+          time: 1,
+          createdAt: 1
         }
       }
     ];
 
+    // Get total count for pagination metadata
+    const totalCount = await InOut.countDocuments({ email });
+    const totalPages = Math.ceil(totalCount / limit);
+
+    // Execute aggregation
     const data = await InOut.aggregate(pipeline);
-    return NextResponse.json(
-      { success: true, data },
-      { status: 200 }
-    );
+
+    return NextResponse.json({
+      success: true,
+      data,
+      pagination: {
+        totalItems: totalCount,
+        totalPages,
+        currentPage: parseInt(page),
+        itemsPerPage: parseInt(limit),
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1
+      }
+    }, { status: 200 });
+
   } catch (error) {
     console.error('Error in getting data:', error);
     return NextResponse.json(
-      { error: 'Internal Server Error' },
+      { 
+        error: 'Internal Server Error',
+        details: process.env.NODE_ENV === 'development' ? error.message : undefined
+      },
       { status: 500 }
     );
   }

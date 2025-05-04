@@ -4,10 +4,16 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useSelector, useDispatch } from "react-redux";
 import { fetchUser } from '../../redux/user/userdata';
+import { FiUpload, FiFile, FiMessageSquare, FiCalendar, FiRefreshCw } from 'react-icons/fi';
 
-export default function Dashboard() {
-  const [data, setData] = useState([]);
+export default function FileActivityDashboard() {
+  const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [stats, setStats] = useState({
+    totalFiles: 0,
+    totalSize: 0,
+    last7Days: 0
+  });
 
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user);
@@ -20,118 +26,181 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (user.email) {
-      fetchData();
+      fetchActivities();
     }
   }, [user.email]);
 
-  const fetchData = async () => {
+  const fetchActivities = async () => {
     setLoading(true);
-    if (!user.email) {
-      toast.error("Please log in.");
-      setLoading(false);
-      return;
-    }
     try {
       const response = await fetch('/api/getdata', {
-        method: 'POST', // GET ki jagah POST use kar rahe hain kyunki body bhejna hai
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: user.email }),
       });
 
       if (response.ok) {
         const result = await response.json();
-        setData(result.data || []);
-        if (result.data.length === 0) {
-          toast.info("No data found.");
-        }
+        setActivities(result.data || []);
+        calculateStats(result.data || []);
       } else {
-        const errorData = await response.json();
-        toast.error(`Error: ${errorData.error}`);
+        throw new Error('Failed to fetch data');
       }
     } catch (error) {
-      toast.error('An error occurred while fetching data.');
+      toast.error(error.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const formatTime = (isoString) => {
-    const date = new Date(isoString);
-    let hours = date.getHours();
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12 || 12;
-    return `${String(hours).padStart(2, '0')}:${minutes} ${ampm}`;
+  const calculateStats = (data) => {
+    const totalSizeMB = data.reduce((sum, item) => sum + (item.fileSize || 0), 0) / (1024 * 1024);
+    const last7DaysCount = data.filter(item => {
+      const itemDate = new Date(item.time);
+      return itemDate > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    }).length;
+
+    setStats({
+      totalFiles: data.length,
+      totalSize: totalSizeMB.toFixed(2),
+      last7Days: last7DaysCount
+    });
   };
 
-  const calculateSubtotal = (type) => {
-    return data.reduce((acc, item) => item.type === type ? acc + item.amount : acc, 0);
+  const formatFileSize = (bytes) => {
+    if (!bytes) return '0 Bytes';
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(1024));
+    return parseFloat((bytes / Math.pow(1024, i)).toFixed(2) + ' ' + sizes[i]);
+  };
+
+  const formatDateTime = (isoString) => {
+    const date = new Date(isoString);
+    return date.toLocaleString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 p-6">
-      <div className="max-w-4xl mx-auto bg-balck shadow-lg rounded-lg p-6">
-        <h1 className="text-2xl font-bold text-white mb-4">Dashboard</h1>
+    <div className="min-h-screen bg-gray-100 p-4 md:p-8">
+      <div className="max-w-6xl mx-auto">
+        <header className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-800">File Activity Dashboard</h1>
+          <p className="text-gray-600">Track all your file uploads and messages</p>
+        </header>
 
-        {loading ? (
-          <div className="text-center py-6">
-            <div className="animate-spin h-8 w-8 border-4 border-blue-200 border-t-transparent rounded-full mx-auto"></div>
-            <p className="mt-2 text-black">Loading...</p>
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <div className="flex items-center">
+              <div className="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                <FiFile size={24} />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">Total Files</p>
+                <p className="text-2xl font-bold">{stats.totalFiles}</p>
+              </div>
+            </div>
           </div>
-        ) : (
-          <div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <div className="flex items-center">
+              <div className="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                <FiUpload size={24} />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">Total Storage Used</p>
+                <p className="text-2xl font-bold">{stats.totalSize} MB</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <div className="flex items-center">
+              <div className="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+                <FiCalendar size={24} />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">Last 7 Days</p>
+                <p className="text-2xl font-bold">{stats.last7Days}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Activity Table */}
+        <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+          <div className="p-4 border-b border-gray-200 flex justify-between items-center">
+            <h2 className="text-lg font-semibold text-gray-800">Recent Activities</h2>
+            <button 
+              onClick={fetchActivities}
+              disabled={loading}
+              className="flex items-center text-sm text-blue-600 hover:text-blue-800"
+            >
+              <FiRefreshCw className={`mr-1 ${loading ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          </div>
+
+          {loading ? (
+            <div className="p-8 text-center">
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-200 border-t-blue-500"></div>
+              <p className="mt-2 text-gray-600">Loading activities...</p>
+            </div>
+          ) : activities.length === 0 ? (
+            <div className="p-8 text-center text-gray-500">
+              No file activities found
+            </div>
+          ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full bg-white shadow-md rounded-lg">
-                <thead className="bg-blue-100 text-black">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 py-3 text-left">Time</th>
-                    <th className="px-4 py-3 text-left">Type</th>
-                    <th className="px-4 py-3 text-left">Amount</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">File</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Message</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {data.length > 0 ? (
-                    data.map((item, index) => (
-                      <tr key={index} className="border-b odd:bg-gray-100 text-black">
-                        <td className="px-4 py-3">{formatTime(item.time)}</td>
-                        <td className={`px-4 py-3 font-semibold ${item.type === "In" ? "text-green-600" : "text-red-600"}`}>
-                          {item.type}
-                        </td>
-                        <td className={`px-4 py-3 ${item.type === "In" ? "text-green-600" : "text-red-600"}`}>
-                          ₹{item.amount}
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan="3" className="text-center py-3 text-black">No data available</td>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {activities.map((activity, index) => (
+                    <tr key={index} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <FiFile className="flex-shrink-0 h-5 w-5 text-gray-400 mr-2" />
+                          <div className="text-sm font-medium text-gray-900 truncate max-w-xs">
+                            {activity.fileName || 'Untitled'}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-900 truncate max-w-xs">
+                          {activity.msg || '-'}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {formatFileSize(activity.fileSize)}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {formatDateTime(activity.time)}
+                      </td>
                     </tr>
-                  )}
+                  ))}
                 </tbody>
               </table>
             </div>
+          )}
+        </div>
 
-            {data.length > 0 && (
-              <div className="mt-6 p-4 bg-gray-50 border rounded-lg">
-                <h2 className="text-lg font-semibold text-black mb-2">Summary</h2>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 bg-green-100 rounded-lg">
-                    <p className="text-green-700 font-bold">Total In:</p>
-                    <p className="text-2xl font-semibold text-green-800">₹{calculateSubtotal('In')}</p>
-                  </div>
-                  <div className="p-4 bg-red-100 rounded-lg">
-                    <p className="text-red-700 font-bold">Total Out:</p>
-                    <p className="text-2xl font-semibold text-red-800">₹{calculateSubtotal('Out')}</p>
-                  </div>
-                </div>
-                <div className="mt-4 flex justify-between">
-                  <p className="text-black font-semibold">Net Balance:</p>
-                  <p className={`text-2xl font-bold ${calculateSubtotal('In') - calculateSubtotal('Out') >= 0 ? "text-green-600" : "text-red-600"}`}>
-                    ₹{calculateSubtotal('In') - calculateSubtotal('Out')}
-                  </p>
-                </div>
-              </div>
-            )}
+        {/* Empty State */}
+        {!loading && activities.length === 0 && (
+          <div className="mt-8 text-center py-12 bg-gray-50 rounded-xl">
+            <FiUpload className="mx-auto h-12 w-12 text-gray-400" />
+            <h3 className="mt-2 text-lg font-medium text-gray-900">No file activities yet</h3>
+            <p className="mt-1 text-sm text-gray-500">Upload your first file to get started</p>
           </div>
         )}
       </div>

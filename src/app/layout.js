@@ -49,5 +49,5 @@ export default function RootLayout({ children }) {
       </StoreProvider>
 
     </html>
-  );
+  )
 }
