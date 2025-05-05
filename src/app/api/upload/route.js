@@ -5,6 +5,14 @@ import { v4 as uuidv4 } from 'uuid';
 import path from 'path';
 import fs from 'fs/promises';
 
+// pages/api/upload.js
+export const config = {
+  api: {
+    bodyParser: false, // Disable default bodyParser for file uploads
+    responseLimit: '10mb',
+  }
+}
+
 export async function POST(request) {
   try {
     // Connect to database first

@@ -7,7 +7,6 @@ import { ToastContainer, Bounce } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import StoreProvider from './componant/StoreProvider';
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -20,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Inventory",
-  description: "Add your daily collection of shop to database and take daily data and manage your business",
+  description: "Add your file to database and take daily data and manage time and see pdf images in dashboard",
 };
 
 export default function RootLayout({ children }) {
@@ -31,23 +30,24 @@ export default function RootLayout({ children }) {
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <ToastContainer
-            position="bottom-right" // ✅ Correct Position
+            position="bottom-right"
             autoClose={5000}
             closeOnClick={true}
             rtl={false}
             pauseOnFocusLoss
-            draggable={true} // ✅ Fixed Syntax
+            draggable={true}
             pauseOnHover
             theme="colored"
-            transition={Bounce} // ✅ Imported Bounce
+            transition={Bounce}
           /> 
-           <Navbar />
-          {children}
+          <Navbar/>
+          <main className="pt-16 min-h-screen"> {/* Added padding-top equal to navbar height */}
+            {children}
+          </main>
           <SpeedInsights />
           <Analytics />
         </body>
       </StoreProvider>
-
     </html>
   )
 }

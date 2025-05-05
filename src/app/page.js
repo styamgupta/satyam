@@ -9,6 +9,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Particles from "./componant/Particles";
 import { FiGithub, FiExternalLink, FiMail, FiPhone } from "react-icons/fi";
+import Footer from "./componant/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -310,8 +311,8 @@ export default function Home() {
                   <FiMail className="text-blue-400 text-2xl" />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-2">Email Me</h3>
-                <Link 
-                  href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSHxjdJDRzXBpFlkTsFskLbvPqkGKbfvQRSBQgnTwKClDDHWtfMZNfNjCGMCWcsQjSzQqlSJ" 
+                <Link
+                  href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSHxjdJDRzXBpFlkTsFskLbvPqkGKbfvQRSBQgnTwKClDDHWtfMZNfNjCGMCWcsQjSzQqlSJ"
                   target="_blank"
                   className="text-blue-400 hover:text-blue-300 transition-colors"
                 >
@@ -331,8 +332,8 @@ export default function Home() {
                   <FiPhone className="text-purple-400 text-2xl" />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-2">Call Me</h3>
-                <Link 
-                  href="tel:+919584156893" 
+                <Link
+                  href="tel:+919584156893"
                   target="_blank"
                   className="text-purple-400 hover:text-purple-300 transition-colors"
                 >
@@ -373,16 +374,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 text-center text-gray-500 text-sm relative z-10 border-t border-gray-800/50">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          © {new Date().getFullYear()} Satyam. All rights reserved.
-        </motion.p>
-      </footer>
+      <Footer />
     </div>
   );
 }

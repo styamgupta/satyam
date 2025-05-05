@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Head from "next/head";
@@ -16,38 +16,40 @@ export default function FileUploaderWithMessage() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user);
 
+  // Memoized fetch user function
   useEffect(() => {
     if (user.status === "idle") {
       dispatch(fetchUser());
     }
   }, [dispatch, user.status]);
 
-  const handleFileChange = (event) => {
+  // Optimized handlers with useCallback
+  const handleFileChange = useCallback((event) => {
     const selectedFile = event.target.files[0];
     if (!selectedFile) return;
     
-    // File size validation
     const maxSize = 5 * 1024 * 1024;
     if (selectedFile.size > maxSize) {
       toast.error("File size exceeds 5MB limit");
       return;
     }
     
-    // Optional file type validation
-    const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
-    if (!allowedTypes.includes(selectedFile.type)) {
-      toast.error("Only JPG, PNG, or PDF files are allowed");
-      return;
-    }
-    
     setFile(selectedFile);
-  };
+  }, []);
 
-  const handleMessageChange = (event) => {
+  const handleMessageChange = useCallback((event) => {
     setMessage(event.target.value);
-  };
+  }, []);
 
-  const handleUpload = async () => {
+  const resetForm = useCallback(() => {
+    setFile(null);
+    setMessage("");
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }, []);
+
+  const handleUpload = useCallback(async () => {
     if (!user.email) {
       toast.error("Please log in to upload files");
       return;
@@ -58,7 +60,6 @@ export default function FileUploaderWithMessage() {
       return;
     }
 
-    // Rate limiting
     if (Date.now() - lastUploadTime < 5000) {
       toast.warn("Please wait a moment before uploading again");
       return;
@@ -74,26 +75,15 @@ export default function FileUploaderWithMessage() {
       formData.append('email', user.email);
       formData.append('msg', message);
 
-      const xhr = new XMLHttpRequest();
-      
-      xhr.upload.onprogress = (event) => {
-        if (event.lengthComputable) {
-          setUploadProgress(Math.round((event.loaded / event.total) * 100));
-        }
-      };
-
-      const response = await new Promise((resolve, reject) => {
-        xhr.open('POST', '/api/upload');
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            resolve(JSON.parse(xhr.response));
-          } else {
-            reject(new Error(xhr.statusText));
-          }
-        };
-        xhr.onerror = () => reject(new Error('Network error'));
-        xhr.send(formData);
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+        signal: AbortSignal.timeout(30000) // 30 second timeout
       });
+
+      if (!response.ok) {
+        throw new Error(await response.text() || 'Upload failed');
+      }
 
       toast.success(
         <div>
@@ -111,25 +101,13 @@ export default function FileUploaderWithMessage() {
       setIsUploading(false);
       setUploadProgress(0);
     }
-  };
-
-  const resetForm = () => {
-    setFile(null);
-    setMessage("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
+  }, [file, user.email, message, lastUploadTime, resetForm]);
 
   return (
     <>
       <Head>
         <title>File Uploader with Message | Upload and Send Text</title>
         <meta name="description" content="Upload any file type with an accompanying message" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta property="og:title" content="File Uploader with Message" />
-        <meta property="og:description" content="Upload files with messages" />
-        <meta property="og:url" content="https://yourdomain.com/upload" />
       </Head>
       
       <div className="min-h-screen flex items-center justify-center bg-gray-950 p-4">
@@ -155,7 +133,7 @@ export default function FileUploaderWithMessage() {
                     cursor-pointer"
                   onChange={handleFileChange}
                   ref={fileInputRef}
-                  accept=".jpg,.jpeg,.png,.pdf" // Optional: restrict file types
+                  accept=".jpg,.jpeg,.png,.pdf"
                 />
               </div>
               {file && (
@@ -185,21 +163,6 @@ export default function FileUploaderWithMessage() {
               </p>
             </div>
 
-            {/* Progress Bar */}
-            {uploadProgress > 0 && uploadProgress < 100 && (
-              <div className="mb-4">
-                <div className="w-full bg-gray-700 rounded-full h-2.5">
-                  <div 
-                    className="bg-blue-600 h-2.5 rounded-full" 
-                    style={{ width: `${uploadProgress}%` }}
-                  ></div>
-                </div>
-                <p className="text-xs text-gray-400 mt-1 text-right">
-                  {uploadProgress}% uploaded
-                </p>
-              </div>
-            )}
-
             {/* Upload Button */}
             <button
               onClick={handleUpload}
@@ -210,10 +173,7 @@ export default function FileUploaderWithMessage() {
             >
               {isUploading ? (
                 <>
-                  <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
+                  <span className="inline-block h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                   Uploading...
                 </>
               ) : (

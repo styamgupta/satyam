@@ -5,12 +5,11 @@ import { loadSlim } from "tsparticles-slim"; // or loadFull if you need more fea
 
 const ParticlesComponent = () => {
   const particlesInit = useCallback(async (engine) => {
-    console.log(engine);
     await loadSlim(engine); // Using slim version for better performance
   }, []);
 
   const particlesLoaded = useCallback(async (container) => {
-    await console.log(container);
+     console.log(container);
   }, []);
 
   return (
