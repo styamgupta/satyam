@@ -1,6 +1,7 @@
 export const runtime = "nodejs"; // ✅ Edge se Node.js runtime pe shift
 import { NextResponse } from "next/server";
 import {dbconnect} from "@/lib/connectdb";
+import UserModel from '@/models/user'
 import bcrypt from "bcrypt";
 import { SignJWT } from "jose"; // Use jose for JWT
 import { cookies } from "next/headers"; // Server-side cookies ke liye
