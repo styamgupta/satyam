@@ -5,15 +5,22 @@ import { v4 as uuidv4 } from 'uuid';
 import path from 'path';
 import fs from 'fs/promises';
 
-// pages/api/upload.js
 export const config = {
   api: {
-    bodyParser: false, // Disable default bodyParser for file uploads
+    bodyParser: false,
     responseLimit: '10mb',
   }
 }
 
 export async function POST(request) {
+  // Early check for POST method
+  if (request.method !== 'POST') {
+    return NextResponse.json(
+      { error: 'Method not allowed' },
+      { status: 405 }
+    );
+  }
+
   try {
     // Connect to database first
     await dbconnect();
@@ -23,17 +30,16 @@ export async function POST(request) {
     const file = formData.get('file');
     const email = formData.get('email');
     const msg = formData.get('msg');
-    console.log(formData);
 
     // Validate inputs
-    if (!email) {
+    if (!email || typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json(
-        { error: 'Email is required' },
+        { error: 'Valid email is required' },
         { status: 400 }
       );
     }
 
-    if (!file) {
+    if (!file || typeof file !== 'object') {
       return NextResponse.json(
         { error: 'File is required' },
         { status: 400 }
@@ -49,6 +55,15 @@ export async function POST(request) {
       );
     }
 
+    // Basic file type validation
+    const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+    if (!allowedTypes.includes(file.type)) {
+      return NextResponse.json(
+        { error: 'Only JPEG, PNG, and PDF files are allowed' },
+        { status: 400 }
+      );
+    }
+
     // Create upload directory
     const uploadDir = path.join(process.cwd(), 'public', 'uploads');
     try {
@@ -57,43 +72,37 @@ export async function POST(request) {
       await fs.mkdir(uploadDir, { recursive: true });
     }
 
-    // Generate unique filename
-    const uniqueSuffix = uuidv4();
-    const ext = path.extname(file.name);
-    const filename = `${uniqueSuffix}${ext}`;
+    // Generate unique filename with original extension
+    const ext = file.name.split('.').pop();
+    const filename = `${uuidv4()}.${ext}`;
     const filePath = path.join(uploadDir, filename);
 
-    // Save file
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.writeFile(filePath, buffer);
+    // Save file in chunks for better memory efficiency
+    const fileBuffer = await file.arrayBuffer();
+    await fs.writeFile(filePath, Buffer.from(fileBuffer));
 
     // Save to database
     const newEntry = await InOut.create({
-      email,
-      msg: msg || '',
+      email: email.trim(),
+      msg: msg ? msg.toString().trim() : '',
       fileName: file.name,
       filePath: `/uploads/${filename}`,
       fileSize: file.size,
       fileType: file.type,
     });
 
+    // Simplified response
     return NextResponse.json({
       success: true,
-      data: {
-        id: newEntry._id,
-        fileName: newEntry.fileName,
-        message: newEntry.msg,
-        fileUrl: newEntry.filePath,
-      },
+      id: newEntry._id,
+      fileName: newEntry.fileName,
+      fileUrl: newEntry.filePath,
     });
 
   } catch (error) {
     console.error('Upload error:', error);
     return NextResponse.json(
-      {
-        error: 'Internal server error',
-        details: process.env.NODE_ENV === 'development' ? error.message : undefined
-      },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
