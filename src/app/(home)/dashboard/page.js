@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useSelector, useDispatch } from "react-redux";
-import { fetchUser } from '../../redux/user/userdata';
+import { fetchUser } from '../../../redux/user/userdata';
 import { FiUpload, FiFile, FiCalendar, FiRefreshCw, FiEdit2, FiTrash2, FiX, FiSave, FiDownload } from 'react-icons/fi';
 
 export default function FileActivityDashboard() {

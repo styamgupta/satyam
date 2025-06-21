@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Head from "next/head";
 import { useSelector, useDispatch } from "react-redux";
-import { fetchUser } from '../../redux/user/userdata';
+import { fetchUser } from '../../../redux/user/userdata';
 
 export default function FileUploaderWithMessage() {
   const [file, setFile] = useState(null);
@@ -146,7 +146,7 @@ export default function FileUploaderWithMessage() {
             {/* Message Section */}
             <div className="mb-6">
               <label className="block text-sm font-medium mb-2" htmlFor="messageInput">
-                Message (Optional)
+                Message*
               </label>
               <textarea
                 id="messageInput"
