@@ -11,7 +11,7 @@ export async function middleware(req) {
 
   // If the token is missing, redirect to login for protected routes
   if (!token) {
-    if (req.nextUrl.pathname.startsWith('/dashboard') || req.nextUrl.pathname.startsWith('/home')) {
+    if (req.nextUrl.pathname.startsWith('/dashboard') || req.nextUrl.pathname.startsWith('/home') || req.nextUrl.pathname.startsWith('/udhari')) {
       return NextResponse.redirect(new URL('/login', req.url));
     }
   } else {
