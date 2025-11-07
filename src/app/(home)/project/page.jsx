@@ -6,20 +6,35 @@ import Head from "next/head";
 
 const projects = [
   {
+    title: "Salon Booking",
+    description: "Book Your Local Salon or Register as a Salon Owner.",
+    tech: ["Next.js" , "Tailwind" , "Mongodb" , "TypeScript"],
+    github: "https://github.com/styamgupta/Booking",
+    live: "https://booking-beta-three.vercel.app/",
+    image: "/projectimg/salonbooking.jpg"
+  },
+  {
+    title: "Udhari Managment",
+    description: "Udhari web for management of Udhari",
+    tech: ["Next.js" , "Tailwind" , "Mongodb" ],
+    github: "https://github.com/styamgupta/inventory",
+    live: "https://satyam-amber-iota.vercel.app/udhari",
+    image: "/projectimg/udhari.jpg"
+  },
+  {
+    title: "Hindavi learning center",
+    description: "Hindavi a coaching center website.",
+    tech: ["Next.js", "Tailwind"],
+    github: "https://github.com/styamgupta/hindavi",
+    live: "https://hindavi-sepia.vercel.app",
+    image: "/projectimg/hindavi.jpg"
+  },{
     title: "Text change",
     description: "A text change web which showing how we update text in a one click",
     tech: ["React.js", "Tailwind CSS"],
     github: "https://github.com/styamgupta/text-changer",
     live: "https://text-changer-sigma.vercel.app",
-    image: "/text-changer.jpg"
-  },
-  {
-    title: "Hindavi learning center",
-    description: "Hindavi a coaching center website.",
-    tech: ["Next.js"],
-    github: "https://github.com/styamgupta/hindavi",
-    live: "https://hindavi-sepia.vercel.app",
-    image: "/hindavi.jpg"
+    image: "/projectimg/textchanger.jpg"
   },
   
 ];
@@ -33,17 +48,18 @@ const ProjectCard = ({ project, index }) => {
       viewport={{ once: true }}
       className="bg-gray-900/70 backdrop-blur-lg rounded-xl overflow-hidden border border-gray-800 hover:border-purple-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
     >
-      <div className="relative h-64 w-full">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          className="object-cover"
-          quality={85}
-          priority={index < 2}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent" />
-      </div>
+     <div className="relative h-52 w-full rounded-xl shadow-2xl overflow-hidden transition-all duration-300 transform hover:scale-[1.02] hover:shadow-primary cursor-pointer"
+>
+  <Image
+    src={project.image}
+    alt={project.title}
+    fill
+    className="object-cover" 
+    quality={85}
+    priority={index < 2}
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/95 via-gray-900/40 to-transparent" />
+</div>
       
       <div className="p-6">
         <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
@@ -110,7 +126,7 @@ const ProjectsPage = () => {
             My Projects
           </h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Here are some of my recent works. Each project showcases different skills and technologies.
+            Here are some of my recent works.
           </p>
         </motion.div>
 

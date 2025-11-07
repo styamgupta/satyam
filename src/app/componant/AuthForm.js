@@ -29,7 +29,7 @@ const AuthForm = ({ type }) => {
       const data = await response.json();
       if (response.ok) {
         toast.success(isSignup ? "Signup successful!" : "Login successful!");
-        router.push(isSignup ? "/login" : "/");
+        router.push(isSignup ? "/login" : "/udhari");
         if (!isSignup) {
           setTimeout(() => {
             window.location.reload();

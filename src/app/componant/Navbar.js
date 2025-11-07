@@ -1,14 +1,30 @@
-'use client'
-import { useState } from 'react';
+'use client';
+import { useState, useRef, useEffect } from 'react'; // Added useRef and useEffect
 import Link from 'next/link';
-import 'react-toastify/dist/ReactToastify.css';
 import Profile from './Profile';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef(null); // 1. Reference the nav container
+
+  // 2. Effect to handle clicks outside the navigation container
+  useEffect(() => {
+    function handleClickOutside(event) {
+      // Check if the click is outside the referenced element AND the menu is open
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [navRef]); // Dependencies
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[9999] bg-gray-900 backdrop-blur-sm bg-opacity-90 border-b border-gray-700">
+    // 3. Apply the ref to the main nav element
+    <nav ref={navRef} className="fixed top-0 left-0 right-0 z-[9999] bg-gray-900 backdrop-blur-sm bg-opacity-90 border-b border-gray-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand and mobile menu button */}
@@ -16,7 +32,7 @@ export default function Navbar() {
             <div className="flex-shrink-0">
               <Link href="/" className="flex items-center">
                 <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
-                  Inventory
+                  Inv
                 </span>
               </Link>
             </div>
@@ -93,26 +109,27 @@ export default function Navbar() {
           <Link
             href="/home"
             className="text-gray-300 hover:text-white hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium"
-            onClick={() => setIsOpen(false)}
+            onClick={() => setIsOpen(false)} // Closes on link click
           >
             Home
           </Link>
           <Link
             href="/dashboard"
             className="text-gray-300 hover:text-white hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium"
-            onClick={() => setIsOpen(false)}
+            onClick={() => setIsOpen(false)} // Closes on link click
           >
             Dashboard
           </Link>
           <Link
             href="/udhari"
-            className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-gray-700"
+            className="text-gray-300 hover:text-white hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            onClick={() => setIsOpen(false)} // Added close on link click
           >
             Udhari
           </Link>
 
+        </div>
       </div>
-    </div>
     </nav >
   );
 }

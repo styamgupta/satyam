@@ -144,7 +144,7 @@ export default function ViewTransactionsModal({ customer, onClose, onRefresh }) 
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-0 sm:p-4"> 
+    <div style={{ top: '4rem', height: 'calc(100vh - 4rem)' }} className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-0 sm:p-4"> 
       <div className="bg-gray-900 rounded-none sm:rounded-lg p-4 w-full max-w-full sm:max-w-3xl h-full sm:h-[90vh] overflow-y-auto"> 
         
         {/* Header and Close Button */}
@@ -160,7 +160,7 @@ export default function ViewTransactionsModal({ customer, onClose, onRefresh }) 
         
         {/* Summary Info */}
         <div className='mb-4 text-white'>
-            <p className="text-sm text-gray-400">Total Records: **{totalTransactions}**</p>
+            <p className="text-sm text-gray-400">Total Records: {totalTransactions}</p>
             <p className="text-md font-semibold mt-1">
                 Current Total Balance: 
                 <span className={`ml-2 ${customer.balance > 0 ? 'text-red-400' : 'text-green-400'}`}>

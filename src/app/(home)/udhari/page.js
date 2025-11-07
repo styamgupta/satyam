@@ -170,7 +170,6 @@ export default function UdhariPage() {
       <div className="min-h-screen bg-gray-950 text-white p-4">
         <div className="max-w-6xl mx-auto mb-6">
           <h1 className="text-3xl font-bold text-center mb-4">Udhari Management</h1>
-          <p className="text-center text-gray-400">Add customers, track udhari (credit) and jama (payments).</p>
         </div>
 
         {/* Tabs */}
@@ -217,15 +216,17 @@ export default function UdhariPage() {
             }}
           />
         )}
+        <div className="container">
 
-        {/* New View Transactions Modal */}
-        {showTransactionsModal && selectedViewCustomer && (
-          <ViewTransactionsModal
-            customer={selectedViewCustomer}
-            onClose={handleCloseViewModal}
-            onRefresh={loadCustomers} // Add this to refresh after edit/delete
-          />
-        )}
+          {/* New View Transactions Modal */}
+          {showTransactionsModal && selectedViewCustomer && (
+            <ViewTransactionsModal
+              customer={selectedViewCustomer}
+              onClose={handleCloseViewModal}
+              onRefresh={loadCustomers} // Add this to refresh after edit/delete
+            />
+          )}
+        </div>
       </div>
     </>
   );
