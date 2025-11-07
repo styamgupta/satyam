@@ -4,7 +4,6 @@ let isConnected = false; // ✅ Track connection status
 
 export async function dbconnect() {
     if (isConnected) {
-        console.log("✅ Already connected to MongoDB");
         return;
     }
 
@@ -15,7 +14,7 @@ export async function dbconnect() {
         });
 
         isConnected = db.connections[0].readyState;
-        console.log("🚀 MongoDB connected successfully!");
+        ("🚀 MongoDB connected successfully!");
 
     } catch (error) {
         console.error("❌ Database connection failed:", error.message);

@@ -20,21 +20,27 @@ export default function Navbar() {
                 </span>
               </Link>
             </div>
-            
+
             {/* Desktop Navigation Links */}
             <div className="hidden md:block ml-10">
               <div className="flex space-x-8">
-                <Link 
-                  href="/home" 
+                <Link
+                  href="/home"
                   className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-gray-700"
                 >
                   Home
                 </Link>
-                <Link 
-                  href="/dashboard" 
+                <Link
+                  href="/dashboard"
                   className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-gray-700"
                 >
                   Dashboard
+                </Link>
+                <Link
+                  href="/udhari"
+                  className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-gray-700"
+                >
+                  Udhari
                 </Link>
               </div>
             </div>
@@ -45,7 +51,7 @@ export default function Navbar() {
             <div className="hidden md:block">
               <Profile />
             </div>
-            
+
             {/* Mobile menu button */}
             <div className="md:hidden flex items-center">
               <Profile mobile={true} />
@@ -84,22 +90,29 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div className={`md:hidden ${isOpen ? 'block' : 'hidden'} fixed top-16 left-0 right-0 z-[9998] bg-gray-900 bg-opacity-95 backdrop-blur-sm`}>
         <div className="px-2 pt-2 pb-3 space-y-1">
-          <Link 
-            href="/home" 
+          <Link
+            href="/home"
             className="text-gray-300 hover:text-white hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium"
             onClick={() => setIsOpen(false)}
           >
             Home
           </Link>
-          <Link 
-            href="/dashboard" 
+          <Link
+            href="/dashboard"
             className="text-gray-300 hover:text-white hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium"
             onClick={() => setIsOpen(false)}
           >
             Dashboard
           </Link>
-        </div>
+          <Link
+            href="/udhari"
+            className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-gray-700"
+          >
+            Udhari
+          </Link>
+
       </div>
-    </nav>
+    </div>
+    </nav >
   );
 }

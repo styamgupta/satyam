@@ -5,11 +5,9 @@ export async function fetchCustomers(email) {
   }
 
   const url = `/api/customers?email=${encodeURIComponent(email)}`;
-  console.log('🔄 Client: Fetching customers for email:', email, 'URL:', url);
 
   try {
     const res = await fetch(url);
-    console.log('📡 Response status:', res.status, res.statusText);
 
     if (!res.ok) {
       const errorText = await res.text(); // Get full error body
@@ -18,7 +16,6 @@ export async function fetchCustomers(email) {
     }
 
     const data = await res.json();
-    console.log('✅ Fetched data length:', data.length);
 
     // Calculate balance for each (same as before)
     return data.map((c) => ({

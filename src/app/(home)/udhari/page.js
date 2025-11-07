@@ -1,4 +1,4 @@
-// app/(home)/udhari/page.js (Full Updated Page with Missing Import + JS Syntax)
+// app/(home)/udhari/page.js (Updated with View Transactions Modal Support)
 'use client';
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux'; // For user check
@@ -9,9 +9,10 @@ import Head from 'next/head';
 import CustomerList from '@/app/componant/udhari/CustomerList';
 import AddTransactionModal from '@/app/componant/udhari/AddTransactionModal';
 import AddCustomerForm from '@/app/componant/udhari/AddCustomerForm';
+
 import { fetchUser } from '@/redux/user/userdata';
 import { fetchCustomers } from '@/lib/api/customer';
-
+import ViewTransactionsModal from '@/app/componant/udhari/ViewTransactionsModal';
 
 export default function UdhariPage() {
   const dispatch = useDispatch();
@@ -19,33 +20,56 @@ export default function UdhariPage() {
   const [customers, setCustomers] = useState([]);
   const [activeTab, setActiveTab] = useState('list'); // 'list' or 'add'
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [showAddModal, setShowAddModal] = useState(false); // For adding transactions
+  const [showTransactionsModal, setShowTransactionsModal] = useState(false); // For viewing transactions
+  const [selectedViewCustomer, setSelectedViewCustomer] = useState(null); // For view modal
+  // Separate loading: userLoading for initial user fetch, customersLoading for data
+  const [userLoading, setUserLoading] = useState(true);
+  const [customersLoading, setCustomersLoading] = useState(false);
 
   useEffect(() => {
-    if (user.status === 'idle' || user.status === 'loading') {
+    // Always start with user fetch if idle
+    if (user.status === 'idle') {
+      setUserLoading(true);
       dispatch(fetchUser());
       return;
     }
-    if (user.email) {
+
+    // If user status is 'loading', keep userLoading true
+    if (user.status === 'loading') {
+      return;
+    }
+
+    // User fetch complete (succeeded or failed) – always set userLoading false
+    setUserLoading(false);
+
+    // Only load customers if authenticated (email exists and status succeeded)
+    if (user.email && user.status === 'succeeded') {
       loadCustomers();
     }
-  }, [user.status, user.email, dispatch]);
+    // If not logged in, do nothing – show login message below
+  }, [user.status, dispatch]); // Removed user.email from deps to prevent loops on null changes
 
   const loadCustomers = async () => {
+    if (!user.email) return; // Safety: Don't load if no email
     try {
-      setLoading(true);
+      setCustomersLoading(true);
       const data = await fetchCustomers(user.email);
       setCustomers(data);
     } catch (error) {
       console.error('Error loading customers:', error);
       toast.error(error.message || 'Failed to load customers. Check connection.');
+      // Optionally set customers to [] on error: setCustomers([]);
     } finally {
-      setLoading(false);
+      setCustomersLoading(false);
     }
   };
 
   const handleAddCustomer = async (newCustomer) => {
+    if (!user.email) {
+      toast.error('Please log in to add customers.');
+      return;
+    }
     try {
       const response = await fetch('/api/customers', {
         method: 'POST',
@@ -69,6 +93,10 @@ export default function UdhariPage() {
 
   const handleAddTransaction = async (transaction) => {
     if (!selectedCustomer) return;
+    if (!user.email) {
+      toast.error('Please log in to add transactions.');
+      return;
+    }
     try {
       const response = await fetch(`/api/customers/${selectedCustomer._id}/transactions`, {
         method: 'POST',
@@ -77,7 +105,7 @@ export default function UdhariPage() {
       });
       if (response.ok) {
         loadCustomers(); // Refresh list
-        setShowModal(false);
+        setShowAddModal(false);
         setSelectedCustomer(null);
         toast.success('Transaction added successfully!');
       } else {
@@ -92,10 +120,21 @@ export default function UdhariPage() {
 
   const handleEditCustomer = (customer) => {
     setSelectedCustomer(customer);
-    setShowModal(true);
+    setShowAddModal(true);
   };
 
-  if (loading) {
+  const handleViewTransactions = (customer) => {
+    setSelectedViewCustomer(customer);
+    setShowTransactionsModal(true);
+  };
+
+  const handleCloseViewModal = () => {
+    setShowTransactionsModal(false);
+    setSelectedViewCustomer(null);
+  };
+
+  // Show loading only if user is still fetching
+  if (userLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-950 text-white">
         <div className="text-xl">Loading...</div>
@@ -103,6 +142,7 @@ export default function UdhariPage() {
     );
   }
 
+  // If not logged in (email null), show login message immediately (no loading)
   if (!user.email) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-950 text-white">
@@ -111,6 +151,16 @@ export default function UdhariPage() {
     );
   }
 
+  // If logged in but customers loading, show customers-specific loading
+  if (customersLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-950 text-white">
+        <div className="text-xl">Loading customers...</div>
+      </div>
+    );
+  }
+
+  // Main content – logged in and data loaded
   return (
     <>
       <Head>
@@ -150,19 +200,29 @@ export default function UdhariPage() {
             <CustomerList
               customers={customers}
               onEdit={handleEditCustomer}
+              onViewTransactions={handleViewTransactions} // New prop for viewing transactions
               onRefresh={loadCustomers}
             />
           )}
         </div>
 
-        {showModal && selectedCustomer && (
+        {/* Add Transaction Modal */}
+        {showAddModal && selectedCustomer && (
           <AddTransactionModal
             customer={selectedCustomer}
             onSubmit={handleAddTransaction}
             onClose={() => {
-              setShowModal(false);
+              setShowAddModal(false);
               setSelectedCustomer(null);
             }}
+          />
+        )}
+
+        {/* New View Transactions Modal */}
+        {showTransactionsModal && selectedViewCustomer && (
+          <ViewTransactionsModal
+            customer={selectedViewCustomer}
+            onClose={handleCloseViewModal}
           />
         )}
       </div>

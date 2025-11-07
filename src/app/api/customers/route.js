@@ -7,9 +7,7 @@ export async function GET(request) {
   try {
     await dbconnect();
     const email = request.nextUrl.searchParams.get('email');
-    console.log("📧 Requested email:", email); // Log email
     if (!email) {
-      console.log("❌ No email provided");
       return NextResponse.json({ error: 'Email required' }, { status: 400 });
     }
 

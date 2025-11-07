@@ -1,8 +1,7 @@
-// components/udhari/CustomerList.tsx
+// components/udhari/CustomerList.js (Updated with View Transactions Button)
 import { useState } from 'react';
 
-
-export default function CustomerList({ customers, onEdit, onRefresh }) {
+export default function CustomerList({ customers, onEdit, onViewTransactions, onRefresh }) {
   const [search, setSearch] = useState('');
 
   const filteredCustomers = customers.filter(c =>
@@ -68,13 +67,20 @@ export default function CustomerList({ customers, onEdit, onRefresh }) {
                         {lastTrans ? `${lastTrans.type} - ${new Date(lastTrans.date).toLocaleDateString()}` : 'None'}
                       </td>
                       <td className="px-4 py-2">
-                        <button
-                          onClick={() => onEdit(customer)}
-                          className="px-3 py-1 bg-blue-600 rounded text-sm hover:bg-blue-700 mr-2"
-                        >
-                          Add Entry
-                        </button>
-                        {/* Add View Details button if needed */}
+                        <div className="flex gap-2 flex-wrap">
+                          <button
+                            onClick={() => onViewTransactions(customer)} // New button for viewing transactions
+                            className="px-3 py-1 bg-green-600 rounded text-sm hover:bg-green-700"
+                          >
+                            View Transactions
+                          </button>
+                          <button
+                            onClick={() => onEdit(customer)}
+                            className="px-3 py-1 bg-blue-600 rounded text-sm hover:bg-blue-700"
+                          >
+                            Add Entry
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
