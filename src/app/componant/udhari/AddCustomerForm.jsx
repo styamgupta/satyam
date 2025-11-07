@@ -17,7 +17,7 @@ export default function AddCustomerForm({ onSubmit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
+    if (!formData.name ) return;
     onSubmit(formData);
     setFormData({ name: '', phone: '', email: '', address: '' });
   };
@@ -39,14 +39,13 @@ export default function AddCustomerForm({ onSubmit }) {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-2">Phone *</label>
+            <label className="block text-sm font-medium mb-2">Phone </label>
             <input
               type="tel"
               name="phone"
               value={formData.phone}
               onChange={handleChange}
               className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
             />
           </div>
           <div>

@@ -1,12 +1,14 @@
 // app/api/customers/[id]/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import dbConnect from '@/lib/dbConnect';
+import { NextResponse } from 'next/server';
 import Customer from '@/models/Customer';
+import { dbconnect } from '@/lib/connectdb';
 
-export async function GET({ params}) {
-  await dbConnect();
+export async function GET(context) {
+  await dbconnect();
   try {
-    const customer = await Customer.findById(params.id);
+    const params = await context.params; // Await Promise
+    const id = params.id;
+    const customer = await Customer.findById(id);
     if (!customer) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     return NextResponse.json(customer);
   } catch (error) {
