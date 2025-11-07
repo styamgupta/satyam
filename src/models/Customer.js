@@ -10,7 +10,7 @@ const transactionSchema = new mongoose.Schema({
 
 const customerSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  phone: { type: String, unique: true },
+  phone: { type: String },
   email: { type: String },
   address: { type: String },
   transactions: [transactionSchema],

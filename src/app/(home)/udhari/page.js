@@ -223,6 +223,7 @@ export default function UdhariPage() {
           <ViewTransactionsModal
             customer={selectedViewCustomer}
             onClose={handleCloseViewModal}
+            onRefresh={loadCustomers} // Add this to refresh after edit/delete
           />
         )}
       </div>

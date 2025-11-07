@@ -57,7 +57,7 @@ export default function AddTransactionModal({ customer, onSubmit, onClose }) {
             <input
               type="number"
               name="amount"
-              value={transaction.amount}
+              value={transaction.amount===0?'':transaction.amount}
               onChange={handleChange}
               min="0"
               step="0.01"
