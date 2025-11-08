@@ -34,3 +34,26 @@ export async function POST(request) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 }
+
+
+
+export async function DELETE(request) {  // ✅ DELETE for customer removal
+  try {
+    const id = request.nextUrl.searchParams.get('id');
+    await dbconnect();
+
+    const customer = await Customer.findByIdAndDelete(id);
+
+    if (!customer) {
+      return NextResponse.json({ error: 'Customer not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ message: 'Customer deleted successfully' });
+
+  } catch (error) {
+    console.error("💥 DELETE Customer Error:", error.message);
+    return NextResponse.json({ error: 'Failed to delete customer' }, { status: 500 });
+  }
+}
+
+

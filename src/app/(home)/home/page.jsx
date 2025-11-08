@@ -146,7 +146,7 @@ export default function FileUploaderWithMessage() {
             {/* Message Section */}
             <div className="mb-6">
               <label className="block text-sm font-medium mb-2" htmlFor="messageInput">
-                Message*
+                Message
               </label>
               <textarea
                 id="messageInput"
@@ -156,10 +156,10 @@ export default function FileUploaderWithMessage() {
                 value={message}
                 onChange={handleMessageChange}
                 placeholder="Add a message to accompany your file..."
-                maxLength={1000}
+                maxLength={100}
               />
               <p className="text-xs text-gray-500 mt-1">
-                {message.length}/1000 characters
+                {message.length}/100 characters
               </p>
             </div>
 

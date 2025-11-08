@@ -15,3 +15,4 @@ export async function GET(context) {
     return NextResponse.json({ error: 'Failed to fetch' }, { status: 500 });
   }
 }
+

@@ -29,7 +29,6 @@ export async function PUT(request, context) {
     };
 
     await customer.save();
-    console.log(`✅ Updated transaction ${transId}`);
     return NextResponse.json(customer.transactions[transactionIndex]);
 
   } catch (error) {
@@ -54,7 +53,6 @@ export async function DELETE(request, context) {
       return NextResponse.json({ error: 'Customer not found' }, { status: 404 });
     }
 
-    console.log(`✅ Deleted transaction ${transId}`);
     return NextResponse.json({ message: 'Transaction deleted successfully' });
 
   } catch (error) {

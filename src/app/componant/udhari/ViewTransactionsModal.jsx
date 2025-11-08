@@ -187,7 +187,7 @@ export default function ViewTransactionsModal({ customer, onClose, onRefresh }) 
                 // Edit Form Row
                 return (
                   <div key={transId} className="p-3 bg-gray-800 rounded-lg shadow-xl border-2 border-yellow-500 space-y-3">
-                    <p className='text-xs text-yellow-400 font-semibold'>Editing Transaction: {formatDate(transaction.date)}</p>
+                    <p className='text-xs text-yellow-400 font-semibold'>Editing Transaction: {transaction.date.toLocaleString()}</p>
                     <div className="flex flex-wrap gap-2 items-center">
                       {/* Type Select */}
                       <select

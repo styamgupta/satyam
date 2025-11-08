@@ -132,6 +132,24 @@ export default function UdhariPage() {
     setShowTransactionsModal(false);
     setSelectedViewCustomer(null);
   };
+  const handleDeleteCustomer = async (customerId) => {
+  try {
+    const response = await fetch(`/api/customers?id=${customerId}`, {
+      method: 'DELETE',
+    });
+    
+    if (response.ok) {
+      loadCustomers(); // Refresh list
+      toast.success('Customer deleted successfully!');
+    } else {
+      const errorText = await response.text();
+      toast.error(`Failed to delete: ${errorText}`);
+    }
+  } catch (error) {
+    console.error('Delete error:', error);
+    toast.error('Error deleting customer.');
+  }
+};
 
   // Show loading only if user is still fetching
   if (userLoading) {
@@ -199,6 +217,7 @@ export default function UdhariPage() {
             <CustomerList
               customers={customers}
               onEdit={handleEditCustomer}
+              onDelete={handleDeleteCustomer}  // New: Delete handler
               onViewTransactions={handleViewTransactions} // New prop for viewing transactions
               onRefresh={loadCustomers}
             />

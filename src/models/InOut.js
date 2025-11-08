@@ -14,9 +14,8 @@ const InOutSchema = new mongoose.Schema({
   },
   msg: {
     type: String,
-    required: true, // Message is required (can be empty string)
     trim: true,
-    maxlength: 1000, // Limit message length
+    maxlength: 100, // Limit message length
   },
   fileName: {
     type: String,
