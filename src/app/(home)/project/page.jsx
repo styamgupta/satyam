@@ -8,7 +8,7 @@ const projects = [
   {
     title: "Salon Booking",
     description: "Book Your Local Salon or Register as a Salon Owner.",
-    tech: ["Next.js" , "Tailwind" , "Mongodb" , "TypeScript"],
+    tech: ["Next.js", "Tailwind", "Mongodb", "TypeScript"],
     github: "https://github.com/styamgupta/Booking",
     live: "https://booking-beta-three.vercel.app/",
     image: "/projectimg/salonbooking.jpg"
@@ -16,10 +16,26 @@ const projects = [
   {
     title: "Udhari Managment",
     description: "Udhari web for management of Udhari",
-    tech: ["Next.js" , "Tailwind" , "Mongodb" ],
+    tech: ["Next.js", "Tailwind", "Mongodb"],
     github: "https://github.com/styamgupta/inventory",
     live: "https://satyam-amber-iota.vercel.app/udhari",
     image: "/projectimg/udhari.jpg"
+  },
+  {
+    title: "Lottery Luck",
+    description: "Buy Lottery",
+    tech: ["Next.js", "Tailwind", "Mongodb", 'Shadcn', "TypeScript"],
+    github: "https://github.com/styamgupta/ticket",
+    live: "https://lottery-mauve.vercel.app/",
+    image: "/projectimg/lottery.jpg"
+  },
+  {
+    title: "Jay Rehkola Mata",
+    description: "Mandir WebSite",
+    tech: ["Next.js", "Tailwind"],
+    github: "https://github.com/styamgupta/mandir",
+    live: "https://rehkolamata.vercel.app/",
+    image: "/projectimg/mata.jpg"
   },
   {
     title: "Hindavi learning center",
@@ -28,7 +44,7 @@ const projects = [
     github: "https://github.com/styamgupta/hindavi",
     live: "https://hindavi-sepia.vercel.app",
     image: "/projectimg/hindavi.jpg"
-  },{
+  }, {
     title: "Text change",
     description: "A text change web which showing how we update text in a one click",
     tech: ["React.js", "Tailwind CSS"],
@@ -36,7 +52,7 @@ const projects = [
     live: "https://text-changer-sigma.vercel.app",
     image: "/projectimg/textchanger.jpg"
   },
-  
+
 ];
 
 const ProjectCard = ({ project, index }) => {
@@ -48,28 +64,28 @@ const ProjectCard = ({ project, index }) => {
       viewport={{ once: true }}
       className="bg-gray-900/70 backdrop-blur-lg rounded-xl overflow-hidden border border-gray-800 hover:border-purple-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20"
     >
-     <div className="relative h-52 w-full rounded-xl shadow-2xl overflow-hidden transition-all duration-300 transform hover:scale-[1.02] hover:shadow-primary cursor-pointer"
->
-  <Image
-    src={project.image}
-    alt={project.title}
-    fill
-    className="object-cover" 
-    quality={85}
-    priority={index < 2}
-  />
-  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/95 via-gray-900/40 to-transparent" />
-</div>
-      
+      <div className="relative h-52 w-full rounded-xl shadow-2xl overflow-hidden transition-all duration-300 transform hover:scale-[1.02] hover:shadow-primary cursor-pointer"
+      >
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          className="object-cover"
+          quality={85}
+          priority={index < 2}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/95 via-gray-900/40 to-transparent" />
+      </div>
+
       <div className="p-6">
         <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
           {project.title}
         </h3>
         <p className="text-gray-300 mb-4">{project.description}</p>
-        
+
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tech.map((tech, i) => (
-            <span 
+            <span
               key={i}
               className="px-3 py-1 bg-gray-800/50 text-sm rounded-full border border-gray-700 text-gray-300"
             >
@@ -77,7 +93,7 @@ const ProjectCard = ({ project, index }) => {
             </span>
           ))}
         </div>
-        
+
         <div className="flex gap-4">
           <a
             href={project.github}
