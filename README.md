@@ -29,6 +29,14 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+
+env 
+
+MONGO_URI=mongodb://admin:StrongPassword123@127.0.0.1:27017/portfolio?authSource=admin
+# MONGO_URI=mongodb://localhost:27017/nextdata
+JWT_SECRET=1234satyam
+FRONTEND_URL=http://localhost:3000
+blob_READ_WRITE_TOKEN="vercel_blob_rw_tKZ8Wzo_T2pLC9ocO1Os8Q0PaNQFAXLq0e00Uy"
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
