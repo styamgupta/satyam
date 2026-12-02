@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+}
+
+
+/* Floating animation for background shapes */
+.floating-shape {
+  animation: float 6s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   Electronic E-Paper / E-Ink PDF Reader Mode
+   ========================================================================== */
+@keyframes epaper-flash {
+  0% {
+    background-color: rgba(20, 20, 20, 0.22);
+  }
+  45% {
+    background-color: rgba(250, 249, 245, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.epaper-refresh-flash {
+  animation: epaper-flash 200ms ease-out forwards;
+}
+
+.epaper-grain {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.045) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+html.epaper-mode,
+html.epaper-mode body {
+  background: #e4e3dc !important;
+  color: #171717 !important;
+}
+
+html.epaper-mode nav {
+  background: #faf9f5 !important;
+  border-color: #c8c6be !important;
+  backdrop-filter: none !important;
+}
+
+html.epaper-mode nav a {
+  color: #171717 !important;
+}
+
+html.epaper-mode nav a:hover {
+  background: #eae8e0 !important;
+  color: #000000 !important;
+}
+
+html.epaper-mode main {
+  max-width: 1120px;
+  margin: 4.75rem auto 2rem auto;
+  padding-top: 0 !important;
+  background: #f5f4ef !important;
+  border: 1px solid #c8c6be;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  html.epaper-mode main {
+    margin: 4rem 0 0 0;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+}
+
+/* Strip glowing backgrounds, particles, and distracting motion */
+html.epaper-mode #tsparticles,
+html.epaper-mode .blur-3xl,
+html.epaper-mode .blur-xl,
+html.epaper-mode .fixed.inset-0.overflow-hidden {
+  display: none !important;
+}
+
+html.epaper-mode .animate-float,
+html.epaper-mode .animate-pulse,
+html.epaper-mode .animate-spin-slow,
+html.epaper-mode .animate-spin-slow-reverse {
+  animation: none !important;
+}
+
+/* Page canvas & structural cards like e-paper tablet tiles */
+html.epaper-mode .bg-gradient-to-br,
+html.epaper-mode .bg-gray-900 {
+  background-image: none !important;
+  background-color: #f5f4ef !important;
+  color: #171717 !important;
+}
+
+html.epaper-mode .bg-gray-900\/70,
+html.epaper-mode .bg-gray-800\/50,
+html.epaper-mode .bg-gray-800 {
+  background-color: #faf9f5 !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html.epaper-mode .bg-blue-500\/20,
+html.epaper-mode .bg-purple-500\/20 {
+  background-color: #eae8e0 !important;
+  border: 1px solid #c8c6be !important;
+}
+
+html.epaper-mode .border-gray-800,
+html.epaper-mode .border-gray-700,
+html.epaper-mode .border-gray-800\/50,
+html.epaper-mode .border-purple-400\/20,
+html.epaper-mode .border-purple-500\/30 {
+  border-color: #c8c6be !important;
+}
+
+/* Typography ink contrast */
+html.epaper-mode .bg-clip-text,
+html.epaper-mode .text-transparent {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #171717 !important;
+  color: #171717 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html.epaper-mode .text-white {
+  color: #151515 !important;
+}
+
+html.epaper-mode .text-gray-300,
+html.epaper-mode .text-purple-400,
+html.epaper-mode .text-blue-400,
+html.epaper-mode .text-green-400 {
+  color: #262626 !important;
+}
+
+html.epaper-mode .text-gray-400,
+html.epaper-mode .text-gray-500 {
+  color: #4a4a4a !important;
+}
+
+/* Crisp monochrome e-ink buttons & links */
+html.epaper-mode a.bg-gradient-to-r,
+html.epaper-mode button.epaper-toggle-btn {
+  background-image: none !important;
+  background-color: #1a1a1a !important;
+  color: #faf9f5 !important;
+  border-color: #1a1a1a !important;
+  box-shadow: none !important;
+}
+
+html.epaper-mode a.bg-gradient-to-r:hover {
+  background-color: #333333 !important;
+}
+
+html.epaper-mode a.border-purple-400 {
+  border-color: #1a1a1a !important;
+  color: #1a1a1a !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.epaper-mode a.border-purple-400:hover {
+  background-color: #eae8e0 !important;
+}
+
+html.epaper-mode a.bg-gray-800 {
+  background-color: #faf9f5 !important;
+  color: #1a1a1a !important;
+  border: 1px solid #c8c6be !important;
+}
+
+html.epaper-mode a.bg-gray-800:hover {
+  background-color: #eae8e0 !important;
+}
+
+/* E-Ink monochrome printed look for images */
+html.epaper-mode img {
+  filter: grayscale(100%) contrast(1.1) brightness(1.02) !important;
+  box-shadow: none !important;
+}
+
+html.epaper-mode .from-gray-900\/95 {
+  background-image: linear-gradient(
+    to top,
+    rgba(245, 244, 239, 0.45),
+    transparent
+  ) !important;
+}
